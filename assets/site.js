@@ -1,0 +1,239 @@
+/* 通泰文化 · 站点脚本（无第三方依赖，全部本地执行） */
+(function () {
+  "use strict";
+
+  var I18N = window.SITE_I18N || {};
+  var MEDIA = window.SITE_MEDIA || {};
+  var LANGS = ["zh-Hans", "zh-Hant", "en", "ar"];
+  var FALLBACK = I18N["zh-Hans"] || {};
+
+  /* ---------- 语言 ---------- */
+  function pickLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && LANGS.indexOf(q) > -1) return q;
+    var saved = localStorage.getItem("tt_lang");
+    if (saved && LANGS.indexOf(saved) > -1) return saved;
+    var nav = (navigator.language || "zh-CN").toLowerCase();
+    if (nav.indexOf("ar") === 0) return "ar";
+    if (nav.indexOf("zh") === 0) {
+      return /(tw|hk|mo|hant)/.test(nav) ? "zh-Hant" : "zh-Hans";
+    }
+    return "en";
+  }
+
+  var current = pickLang();
+
+  function t(key) {
+    var d = I18N[current] || {};
+    return d[key] != null ? d[key] : (FALLBACK[key] != null ? FALLBACK[key] : "");
+  }
+
+  function applyLang(lang) {
+    current = lang;
+    localStorage.setItem("tt_lang", lang);
+    var dict = I18N[lang] || FALLBACK;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = dict[el.getAttribute("data-i18n")];
+      if (v == null) v = FALLBACK[el.getAttribute("data-i18n")];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      var v = dict[el.getAttribute("data-i18n-ph")];
+      if (v != null) el.setAttribute("placeholder", v);
+    });
+    if (dict["meta.title"]) document.title = dict["meta.title"];
+    var md = document.querySelector('meta[name="description"]');
+    if (md && dict["meta.desc"]) md.setAttribute("content", dict["meta.desc"]);
+
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    document.body.classList.toggle("is-rtl", lang === "ar");
+  }
+
+  /* ---------- 图片 / 视频 ---------- */
+  function applyMedia() {
+    document.querySelectorAll("[data-media]").forEach(function (img) {
+      var key = img.getAttribute("data-media");
+      var src = (MEDIA.sections || {})[key];
+      if (src) img.src = src;
+    });
+
+    var heroBox = document.querySelector(".hero-media");
+    if (heroBox && MEDIA.heroVideo) {
+      var v = document.createElement("video");
+      v.src = MEDIA.heroVideo;
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      v.setAttribute("preload", "metadata");
+      v.poster = MEDIA.heroImage || "";
+      var old = heroBox.querySelector("img");
+      if (old) old.replaceWith(v); else heroBox.appendChild(v);
+    }
+
+    var grid = document.getElementById("galGrid");
+    if (grid && MEDIA.galleryTiles) {
+      grid.innerHTML = MEDIA.galleryTiles.map(function (item) {
+        return '<figure class="gal-item" data-full="' + item.img + '">' +
+          '<img src="' + item.img + '" alt="" loading="lazy" decoding="async">' +
+          '<figcaption data-i18n="' + item.cap + '"></figcaption></figure>';
+      }).join("");
+    }
+
+    var slot = document.getElementById("videoSlot");
+    if (slot && MEDIA.galleryVideo) {
+      slot.classList.remove("video-slot");
+      slot.innerHTML = '<video src="' + MEDIA.galleryVideo + '" controls preload="metadata" playsinline style="width:100%;aspect-ratio:16/9;background:#000"></video>';
+    }
+
+    var storeBtns = document.querySelectorAll("[data-store]");
+    storeBtns.forEach(function (b) {
+      if (MEDIA.storeUrl) {
+        b.setAttribute("href", MEDIA.storeUrl);
+        b.removeAttribute("aria-disabled");
+        b.classList.remove("is-soon");
+      } else {
+        b.setAttribute("href", "#");
+        b.setAttribute("aria-disabled", "true");
+        b.classList.add("is-soon");
+      }
+    });
+
+    document.querySelectorAll("[data-channel]").forEach(function (el) {
+      var ch = el.getAttribute("data-channel");
+      var url = (MEDIA.contacts || {})[ch];
+      if (url) {
+        el.setAttribute("href", url);
+        el.removeAttribute("aria-disabled");
+        var s = el.querySelector(".soon");
+        if (s) s.remove();
+      } else {
+        el.setAttribute("href", "#");
+        el.setAttribute("aria-disabled", "true");
+      }
+    });
+  }
+
+  /* ---------- 顶栏 ---------- */
+  function initHead() {
+    var head = document.querySelector(".site-head");
+    if (!head) return;
+    var onScroll = function () {
+      head.classList.toggle("is-solid", window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    var toggle = head.querySelector(".nav-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var open = head.classList.toggle("menu-open");
+        document.body.classList.toggle("menu-open", open);
+        document.body.style.overflow = open ? "hidden" : "";
+      });
+      head.querySelectorAll(".nav a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          head.classList.remove("menu-open");
+          document.body.classList.remove("menu-open");
+          document.body.style.overflow = "";
+        });
+      });
+    }
+
+    head.querySelectorAll(".lang button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        applyLang(b.getAttribute("data-lang"));
+      });
+    });
+  }
+
+  /* ---------- 入场动画 ---------- */
+  function initReveal() {
+    var els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (e) { e.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+
+    /* 兜底：某些环境（无头浏览器、旧内核、脚本延迟）不回传交叉状态，
+       1.2 秒后把未触发的元素直接显示，避免出现空白区域 */
+    setTimeout(function () {
+      var rest = document.querySelectorAll(".reveal:not(.in)");
+      for (var i = 0; i < rest.length; i++) rest[i].classList.add("in");
+    }, 1200);
+  }
+
+  /* ---------- 图片灯箱 ---------- */
+  function initLightbox() {
+    var lb = document.getElementById("lightbox");
+    if (!lb) return;
+    document.addEventListener("click", function (e) {
+      var item = e.target.closest(".gal-item");
+      if (item) {
+        var img = lb.querySelector("img");
+        img.src = item.getAttribute("data-full") || (item.querySelector("img") || {}).src;
+        lb.classList.add("on");
+        document.body.style.overflow = "hidden";
+      }
+    });
+    lb.addEventListener("click", function () {
+      lb.classList.remove("on");
+      document.body.style.overflow = "";
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { lb.classList.remove("on"); document.body.style.overflow = ""; }
+    });
+  }
+
+  /* ---------- 轻提示 ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("on"); }, 2600);
+  }
+  window.ttToast = toast;
+
+  function initPlaceholders() {
+    document.addEventListener("click", function (e) {
+      var soon = e.target.closest('[aria-disabled="true"]');
+      if (soon) {
+        e.preventDefault();
+        toast(t("ct.soon"));
+      }
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    applyLang(current);
+    applyMedia();
+    if (document.getElementById("galGrid")) applyLang(current);
+    initHead();
+    initReveal();
+    initLightbox();
+    initPlaceholders();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
