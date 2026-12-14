@@ -603,8 +603,8 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .foot-brand{grid-column:1 / -1}
 }
 
-@media (max-width:600px){
-  /* 手机宽度：导航回到右侧抽屉，语言切换贴左右侧 */
+@media (max-width:820px){
+  /* 窄屏/平板竖屏：导航回到右侧抽屉，语言切换贴左右侧 */
   .nav{
     position:fixed;inset-block-start:0;inset-inline-end:0;z-index:70;
     width:min(78vw,320px);height:100vh;
