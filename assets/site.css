@@ -30,40 +30,42 @@ body{
   overflow-x:hidden;position:relative;
 }
 /* ---------------- 底纹：纸纤维 + 云斑 + 水墨晕染，按层级切换，零请求 ---------------- */
-/* 一级（首页）：细纤维 + 大尺度云斑 + 左上暖金、右上淡墨、底部回白 */
+/* 一级（首页）：细纤维 + 大尺度云斑 + 左上暖金、右上淡墨、左下浅灰、底部回白 */
 body[data-tone="1"]{
   background-color:var(--paper);
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.095'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.11'/></svg>"),
-    radial-gradient(1250px 680px at 8% -8%,rgba(154,123,63,.08),transparent 68%),
-    radial-gradient(1050px 760px at 98% 22%,rgba(108,104,94,.06),transparent 70%),
-    radial-gradient(900px 700px at 62% 108%,rgba(154,123,63,.045),transparent 72%);
-  background-size:160px 160px,cover,auto,auto,auto;
-  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.26'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.34'/></svg>"),
+    radial-gradient(1180px 640px at 6% -10%,rgba(154,123,63,.16),transparent 66%),
+    radial-gradient(1020px 740px at 100% 18%,rgba(104,100,90,.10),transparent 68%),
+    radial-gradient(880px 680px at 8% 96%,rgba(120,112,96,.08),transparent 70%),
+    radial-gradient(760px 560px at 68% 112%,rgba(154,123,63,.09),transparent 72%);
+  background-size:160px 160px,cover,auto,auto,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
   background-attachment:fixed;
 }
-/* 二级页：同一张纸，云斑走向与晕染位置都换一套 */
+/* 二级页：同一张纸，晕染换成右上暖金、左下淡墨，气口更开 */
 body[data-tone="2"]{
   background-color:var(--paper);
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.095'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.11'/></svg>"),
-    radial-gradient(1150px 700px at 96% 4%,rgba(154,123,63,.065),transparent 68%),
-    radial-gradient(1000px 720px at 4% 86%,rgba(104,100,90,.055),transparent 70%),
-    radial-gradient(820px 620px at 42% -10%,rgba(154,123,63,.035),transparent 70%);
-  background-size:160px 160px,cover,auto,auto,auto;
-  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.26'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.34'/></svg>"),
+    radial-gradient(1120px 700px at 98% 0%,rgba(154,123,63,.13),transparent 66%),
+    radial-gradient(980px 720px at 0% 88%,rgba(104,100,90,.115),transparent 68%),
+    radial-gradient(820px 620px at 44% -12%,rgba(154,123,63,.07),transparent 70%),
+    radial-gradient(760px 560px at 82% 104%,rgba(120,112,96,.075),transparent 72%);
+  background-size:160px 160px,cover,auto,auto,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
   background-attachment:fixed;
 }
-/* 三级页（预留）：中性，云斑偏下 */
+/* 三级页（预留）：中性，上下各一片淡墨 */
 body[data-tone="3"]{
   background-color:var(--paper);
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.095'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.11'/></svg>"),
-    radial-gradient(1100px 720px at 50% 104%,rgba(104,100,90,.06),transparent 70%),
-    radial-gradient(900px 600px at 50% -12%,rgba(154,123,63,.045),transparent 70%);
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.26'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.34'/></svg>"),
+    radial-gradient(1100px 720px at 50% 106%,rgba(104,100,90,.12),transparent 68%),
+    radial-gradient(900px 600px at 50% -14%,rgba(154,123,63,.10),transparent 70%);
   background-size:160px 160px,cover,auto,auto;
   background-repeat:repeat,no-repeat,no-repeat,no-repeat;
   background-attachment:fixed;
@@ -650,4 +652,8 @@ body:not(.page-index) .gal-item:hover img{transform:scale(1.02)}
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .reveal{opacity:1;transform:none}
 }
+
+
+
+
 
