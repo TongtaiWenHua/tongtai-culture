@@ -616,8 +616,8 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   [dir="rtl"] .nav{transform:translateX(-100%)}
   body.menu-open .nav{transform:none}
   .nav a{font-size:19px;letter-spacing:.08em;font-family:var(--serif)}
-  .nav-toggle{display:block}
-  .lang{margin-inline-start:auto;margin-inline-end:12px}
+  .nav-toggle{display:block;margin-inline-start:14px}
+  .lang{margin-inline-start:auto;margin-inline-end:0}
   .site-head{gap:8px}
 }
 
