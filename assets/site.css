@@ -29,59 +29,48 @@ body{
   letter-spacing:.01em;-webkit-font-smoothing:antialiased;
   overflow-x:hidden;position:relative;
 }
-/* ---------------- 底纹：纸纤维 + 云斑 + 水墨晕染，按层级切换，零请求 ---------------- */
-/* 一级（首页）：细纤维 + 大尺度云斑 + 左上暖金、右上淡墨、左下浅灰、底部回白 */
+/* ---------------- 底纹：宣纸纤维纹络（真纹路，不压暗底色） ---------------- */
+/* 底色回到明亮的米白，纹理靠 1px 级纤维线条呈现，近看不脏、远看不糊 */
 body[data-tone="1"]{
-  background-color:var(--paper);
+  background-color:#FCFAF4;
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.26'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.34'/></svg>"),
-    radial-gradient(1180px 640px at 6% -10%,rgba(154,123,63,.16),transparent 66%),
-    radial-gradient(1020px 740px at 100% 18%,rgba(104,100,90,.10),transparent 68%),
-    radial-gradient(880px 680px at 8% 96%,rgba(120,112,96,.08),transparent 70%),
-    radial-gradient(760px 560px at 68% 112%,rgba(154,123,63,.09),transparent 72%);
-  background-size:160px 160px,cover,auto,auto,auto,auto;
-  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
-  background-attachment:fixed;
-}
-/* 二级页：同一张纸，晕染换成右上暖金、左下淡墨，气口更开 */
-body[data-tone="2"]{
-  background-color:var(--paper);
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.26'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.34'/></svg>"),
-    radial-gradient(1120px 700px at 98% 0%,rgba(154,123,63,.13),transparent 66%),
-    radial-gradient(980px 720px at 0% 88%,rgba(104,100,90,.115),transparent 68%),
-    radial-gradient(820px 620px at 44% -12%,rgba(154,123,63,.07),transparent 70%),
-    radial-gradient(760px 560px at 82% 104%,rgba(120,112,96,.075),transparent 72%);
-  background-size:160px 160px,cover,auto,auto,auto,auto;
-  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
-  background-attachment:fixed;
-}
-/* 三级页（预留）：中性，上下各一片淡墨 */
-body[data-tone="3"]{
-  background-color:var(--paper);
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.26'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='640'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='640' height='640' filter='url(%23m)' opacity='0.34'/></svg>"),
-    radial-gradient(1100px 720px at 50% 106%,rgba(104,100,90,.12),transparent 68%),
-    radial-gradient(900px 600px at 50% -14%,rgba(154,123,63,.10),transparent 70%);
-  background-size:160px 160px,cover,auto,auto;
+    url("tex-paper.svg"),
+    radial-gradient(1300px 720px at 0% -12%,rgba(154,123,63,.055),transparent 62%),
+    radial-gradient(1100px 760px at 104% 26%,rgba(146,120,74,.04),transparent 66%),
+    radial-gradient(900px 700px at 52% 116%,rgba(154,123,63,.035),transparent 68%);
+  background-size:512px 512px,auto,auto,auto;
   background-repeat:repeat,no-repeat,no-repeat,no-repeat;
   background-attachment:fixed;
 }
-/* 一层缓慢游移的柔光，让纸面一直“活”着（fixed + transform，不参与重排） */
+body[data-tone="2"]{
+  background-color:#FCFAF4;
+  background-image:
+    url("tex-paper.svg"),
+    radial-gradient(1180px 700px at 100% -6%,rgba(154,123,63,.05),transparent 64%),
+    radial-gradient(1000px 720px at -6% 84%,rgba(146,120,74,.04),transparent 66%);
+  background-size:512px 512px,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat;
+  background-attachment:fixed;
+}
+body[data-tone="3"]{
+  background-color:#FCFAF4;
+  background-image:
+    url("tex-paper.svg"),
+    radial-gradient(1100px 720px at 50% 108%,rgba(146,120,74,.04),transparent 66%),
+    radial-gradient(900px 620px at 50% -14%,rgba(154,123,63,.04),transparent 68%);
+  background-size:512px 512px,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat;
+  background-attachment:fixed;
+}
+/* 一层极淡的游移柔光，让纸面“活”着，但不改颜色浓度 */
 body::before{
   content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(closest-side at 30% 32%,rgba(154,123,63,.045),transparent 74%),
-    radial-gradient(closest-side at 72% 66%,rgba(104,100,90,.035),transparent 76%);
-  animation:bgDrift 58s ease-in-out infinite alternate;
+  background:radial-gradient(closest-side at 34% 30%,rgba(255,255,255,.55),transparent 72%);
+  animation:bgDrift 64s ease-in-out infinite alternate;
 }
 @keyframes bgDrift{
-  from{transform:translate3d(-1.6%,-1.2%,0) scale(1)}
-  to{transform:translate3d(2%,1.6%,0) scale(1.07)}
-}
+  from{transform:translate3d(-1.4%,-1%,0) scale(1)}
+  to{transform:translate3d(1.8%,1.4%,0) scale(1.06)}
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
