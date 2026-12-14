@@ -201,7 +201,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.24;letter-spa
 }
 /* 朱红小印：杂志式的点睛，不做图章堆砌 */
 .seal{
-  position:absolute;inset-block-start:18px;inset-inline-end:18px;
+  position:absolute;inset-block-start:26px;inset-inline-end:26px;
   width:34px;height:34px;display:grid;place-items:center;
   border:1px solid rgba(158,59,50,.62);color:rgba(158,59,50,.86);
   font-family:var(--serif);font-size:11.5px;line-height:1.02;
@@ -742,6 +742,7 @@ body:not(.page-index) .gal-item:hover img{transform:scale(1.02)}
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .reveal{opacity:1;transform:none}
 }
+
 
 
 
