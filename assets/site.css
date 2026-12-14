@@ -34,33 +34,39 @@ body{
 body[data-tone="1"]{
   background-color:#FCFAF4;
   background-image:
+    url("tex-rings.svg"),
     url("tex-paper.svg"),
     radial-gradient(1300px 720px at 0% -12%,rgba(154,123,63,.055),transparent 62%),
     radial-gradient(1100px 760px at 104% 26%,rgba(146,120,74,.04),transparent 66%),
     radial-gradient(900px 700px at 52% 116%,rgba(154,123,63,.035),transparent 68%);
-  background-size:512px 512px,auto,auto,auto;
-  background-repeat:repeat,no-repeat,no-repeat,no-repeat;
-  background-attachment:fixed;
+  background-size:cover,768px 768px,auto,auto,auto;
+  background-repeat:no-repeat,repeat,no-repeat,no-repeat,no-repeat;
+  background-position:center,0 0,0 0,0 0,0 0;
+  background-attachment:fixed,scroll,scroll,scroll,scroll;
 }
 body[data-tone="2"]{
   background-color:#FCFAF4;
   background-image:
+    url("tex-rings.svg"),
     url("tex-paper.svg"),
     radial-gradient(1180px 700px at 100% -6%,rgba(154,123,63,.05),transparent 64%),
     radial-gradient(1000px 720px at -6% 84%,rgba(146,120,74,.04),transparent 66%);
-  background-size:512px 512px,auto,auto;
-  background-repeat:repeat,no-repeat,no-repeat;
-  background-attachment:fixed;
+  background-size:cover,768px 768px,auto,auto;
+  background-repeat:no-repeat,repeat,no-repeat,no-repeat;
+  background-position:center,0 0,0 0,0 0;
+  background-attachment:fixed,scroll,scroll,scroll;
 }
 body[data-tone="3"]{
   background-color:#FCFAF4;
   background-image:
+    url("tex-rings.svg"),
     url("tex-paper.svg"),
     radial-gradient(1100px 720px at 50% 108%,rgba(146,120,74,.04),transparent 66%),
     radial-gradient(900px 620px at 50% -14%,rgba(154,123,63,.04),transparent 68%);
-  background-size:512px 512px,auto,auto;
-  background-repeat:repeat,no-repeat,no-repeat;
-  background-attachment:fixed;
+  background-size:cover,768px 768px,auto,auto;
+  background-repeat:no-repeat,repeat,no-repeat,no-repeat;
+  background-position:center,0 0,0 0,0 0;
+  background-attachment:fixed,scroll,scroll,scroll;
 }
 /* 一层极淡的游移柔光，让纸面“活”着，但不改颜色浓度 */
 body::before{
