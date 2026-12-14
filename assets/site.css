@@ -97,8 +97,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   backdrop-filter:saturate(1.2) blur(10px);
   border-block-end:1px solid var(--line-2);
 }
-.brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:0 0 auto}
-.brand img{width:clamp(104px,10.6vw,132px);height:auto;display:block}
+.brand{display:flex;align-items:center;flex:0 0 auto}
+.brand img{height:clamp(40px,3.6vw,56px);width:auto;display:block}
 .brand-en{
   display:block;font-size:8.5px;line-height:1;letter-spacing:.32em;
   text-indent:.32em;color:var(--dim);opacity:.78;
@@ -429,7 +429,7 @@ a.c-item[aria-disabled="true"]{cursor:default}
 /* ---------------- 页脚 ---------------- */
 .site-foot{border-block-start:1px solid var(--line);background:rgba(244,238,228,.58);padding-block:clamp(40px,5.4vw,68px) 24px}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(24px,3.4vw,52px);align-items:start}
-.foot-brand img{width:130px;height:auto}
+.foot-brand img{height:46px;width:auto}
 .foot-brand p{margin-block-start:14px;font-size:12px;color:var(--dim);max-width:22em;line-height:1.9}
 .foot-col{display:grid;gap:9px;font-size:13px;color:var(--dim)}
 .foot-col h4,.foot-col h5{font-family:var(--serif);font-size:11.5px;letter-spacing:.22em;color:var(--gold);margin-block-end:6px;font-weight:400}
@@ -742,6 +742,7 @@ body:not(.page-index) .gal-item:hover img{transform:scale(1.02)}
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .reveal{opacity:1;transform:none}
 }
+
 
 
 
