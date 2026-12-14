@@ -183,12 +183,29 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.24;letter-spa
 }
 .hero-inner{
   display:grid;grid-template-columns:1.02fr .98fr;
-  gap:clamp(24px,4.6vw,72px);align-items:end;width:100%;
+  gap:clamp(24px,4.6vw,72px);align-items:stretch;width:100%;
 }
-.hero-text{padding-block-end:clamp(30px,5vh,56px)}
+.hero-text{
+  display:flex;flex-direction:column;justify-content:center;
+  padding-block:clamp(10px,2vh,24px);
+}
+.hero-mast{
+  margin:0 0 clamp(26px,3.6vw,44px);padding-block-start:13px;
+  border-block-start:1px solid var(--line-2);
+  font-size:11px;letter-spacing:.26em;color:var(--dim);opacity:.92;
+}
+.hero-keys{
+  list-style:none;margin:clamp(20px,2.6vw,32px) 0 0;padding:16px 0 0;
+  border-block-start:1px solid var(--line-2);
+  display:grid;grid-template-columns:repeat(3,auto);justify-content:start;
+  gap:clamp(16px,2.4vw,34px);
+}
+.hero-keys li{display:flex;flex-direction:column;gap:5px}
+.hero-keys .hk{font-size:12.5px;letter-spacing:.2em;color:var(--ink)}
+.hero-keys .hv{font-size:11.5px;letter-spacing:.08em;color:var(--dim)}
 .hero h1{
   margin-block-start:22px;white-space:pre-line;text-wrap:balance;
-  font-size:clamp(36px,5.9vw,80px);line-height:1.22;letter-spacing:.015em;
+  font-size:clamp(36px,6.2vw,86px);line-height:1.2;letter-spacing:.012em;
   max-width:9.4em;
 }
 .hero-sub{margin-block-start:clamp(20px,2.4vw,30px);max-width:25em;color:var(--dim);font-size:15px;line-height:2}
