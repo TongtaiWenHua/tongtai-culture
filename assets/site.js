@@ -129,17 +129,23 @@
 
     var toggle = head.querySelector(".nav-toggle");
     if (toggle) {
+      var closeMenu = function () {
+        head.classList.remove("menu-open");
+        document.body.classList.remove("menu-open");
+        document.body.style.overflow = "";
+      };
       toggle.addEventListener("click", function () {
         var open = head.classList.toggle("menu-open");
         document.body.classList.toggle("menu-open", open);
         document.body.style.overflow = open ? "hidden" : "";
       });
       head.querySelectorAll(".nav a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          head.classList.remove("menu-open");
-          document.body.classList.remove("menu-open");
-          document.body.style.overflow = "";
-        });
+        a.addEventListener("click", closeMenu);
+      });
+      var menuClose = document.querySelector(".menu-close");
+      if (menuClose) menuClose.addEventListener("click", closeMenu);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeMenu();
       });
     }
 

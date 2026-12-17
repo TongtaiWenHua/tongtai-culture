@@ -148,6 +148,13 @@ body.menu-open .nav-toggle span{background:transparent}
 body.menu-open .nav-toggle span::before{transform:rotate(45deg)}
 body.menu-open .nav-toggle span::after{transform:rotate(-45deg)}
 
+/* 抽屉关闭按钮（body 直接子级，避免被顶栏 backdrop-filter 困住层级） */
+.menu-close{display:none;position:relative}
+.menu-close span,.menu-close span::before,.menu-close span::after{position:absolute;inset-inline-start:50%;top:50%;width:20px;height:1px;background:var(--ink)}
+.menu-close span{transform:translate(-50%,-50%)}
+.menu-close span::before{content:"";inset-inline-start:0;transform:rotate(45deg)}
+.menu-close span::after{content:"";inset-inline-start:0;transform:rotate(-45deg)}
+
 /* ---------------- 通用字级 ---------------- */
 h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.24;letter-spacing:.02em}
 .eyebrow{
@@ -654,8 +661,10 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   body.menu-open .nav{transform:none}
   .nav a{font-size:19px;letter-spacing:.08em;font-family:var(--serif)}
   .nav-toggle{display:block;margin-inline-start:14px}
-  .lang{margin-inline-start:auto;margin-inline-end:0}
   .site-head{gap:8px}
+  .lang{margin-inline-start:auto;margin-inline-end:0}
+  /* 抽屉打开时，body 级关闭按钮固定到视口右上，脱离顶栏滤镜层叠，可点击收起 */
+  body.menu-open .menu-close{display:block;position:fixed;top:16px;right:18px;z-index:100;width:38px;height:38px;padding:0;background:none;border:0;cursor:pointer}
 }
 
 @media (max-width:560px){
