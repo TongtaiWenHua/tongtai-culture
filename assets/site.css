@@ -573,11 +573,9 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .module-c .pills{grid-column:1 / -1;grid-row:5;margin-block-start:20px;padding-block-start:18px;gap:12px}
   .module.module-c .mod-cta{grid-column:1;margin-block-start:20px}
   /* 窄屏统一做左右对称满幅，不再只往右侧出血，避免右侧贴边与横向溢出的错觉 */
-  .module-c .mod-plate,
-  .module.module-c:nth-child(odd) .mod-plate,
-  .module.module-c:nth-child(even) .mod-plate{margin-inline:calc(-1 * var(--gut));margin-block-start:26px}
-  .module-c .mod-plate img,
-  .module.module-c:nth-child(even) .mod-plate img{aspect-ratio:4/3}
+  .module-c .mod-plate{margin-inline:calc(-1 * var(--gut));margin-block-start:26px}
+  .module-c .mod-plate img{aspect-ratio:4/3}
+  /* 双图版只让容器满幅，子板不再二次出血，避免右缘贴到滚动条 */
   .module-c .mod-plates{margin-inline:calc(-1 * var(--gut));margin-block-start:26px;gap:8px}
   .module-c .mod-plates .mod-plate{margin:0}
   .module-c .mod-plates .mod-plate:nth-child(2){margin-block-start:20px}
