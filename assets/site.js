@@ -75,16 +75,19 @@
     });
 
     var heroBox = document.querySelector(".hero-media");
-    if (heroBox && MEDIA.heroVideo) {
-      var v = document.createElement("video");
-      v.src = MEDIA.heroVideo;
-      v.muted = true; v.autoplay = true; v.playsInline = true;
-      v.setAttribute("playsinline", "");
-      v.setAttribute("preload", "metadata");
-      v.poster = MEDIA.heroImage || "";
-      var old = heroBox.querySelector("img");
-      if (old) old.replaceWith(v); else heroBox.appendChild(v);
-      setupHeroVideo(v);
+    if (heroBox) {
+      var v = heroBox.querySelector("video");
+      if (!v && MEDIA.heroVideo) {
+        v = document.createElement("video");
+        v.src = MEDIA.heroVideo;
+        v.muted = true; v.autoplay = true; v.playsInline = true;
+        v.setAttribute("playsinline", "");
+        v.setAttribute("preload", "metadata");
+        v.poster = MEDIA.heroImage || "";
+        var old = heroBox.querySelector("img");
+        if (old) old.replaceWith(v); else heroBox.appendChild(v);
+      }
+      if (v) setupHeroVideo(v);
     }
 
     var grid = document.getElementById("galGrid");
