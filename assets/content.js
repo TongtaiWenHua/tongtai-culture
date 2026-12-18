@@ -788,21 +788,21 @@ window.SITE_I18N = {
 
 window.SITE_MEDIA = {
  "heroImage": "assets/img/hero.webp",
- "heroVideo": "",
+ "heroVideo": "assets/video/hero.mp4",
  "sections": {
-  "heritage": "assets/img/heritage.webp",
-  "gallery": "assets/img/tea.webp",
-  "store": "assets/img/space.webp",
-  "services": "assets/img/bagua.webp",
+  "heritage": "assets/img/heritage-alt.jpg",
+  "gallery": "assets/img/tea-alt.jpg",
+  "store": "assets/img/space-alt.jpg",
+  "services": "assets/img/bagua-alt.jpg",
   "contact": "assets/img/brush.webp"
  },
  "galleryTiles": [
   {
-   "img": "assets/img/tea.webp",
+   "img": "assets/img/tea-alt.jpg",
    "cap": "g.c1"
   },
   {
-   "img": "assets/img/heritage.webp",
+   "img": "assets/img/heritage-alt.jpg",
    "cap": "g.c2"
   },
   {
@@ -814,11 +814,11 @@ window.SITE_MEDIA = {
    "cap": "g.c4"
   },
   {
-   "img": "assets/img/bagua.webp",
+   "img": "assets/img/bagua-alt.jpg",
    "cap": "g.c5"
   },
   {
-   "img": "assets/img/space.webp",
+   "img": "assets/img/space-alt.jpg",
    "cap": "g.c6"
   }
  ],
