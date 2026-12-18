@@ -54,6 +54,26 @@
     document.body.classList.toggle("is-rtl", lang === "ar");
   }
 
+  /* 头图短视频：正放到头再倒放、到头再正放的往返循环，避免首尾硬切 */
+  function setupPingPong(v) {
+    v.loop = false;
+    var dir = 1, raf = 0, last = 0;
+    function frame(now) {
+      if (!last) last = now;
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (dir === 1) {
+        if (v.currentTime >= v.duration - 0.03) { dir = -1; v.pause(); }
+      } else {
+        v.currentTime = Math.max(0, v.currentTime - dt);
+        if (v.currentTime <= 0.03) { dir = 1; v.play().catch(function () {}); }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    v.play().catch(function () {});
+    raf = requestAnimationFrame(frame);
+  }
+
   /* ---------- 图片 / 视频 ---------- */
   function applyMedia() {
     document.querySelectorAll("[data-media]").forEach(function (img) {
@@ -66,12 +86,13 @@
     if (heroBox && MEDIA.heroVideo) {
       var v = document.createElement("video");
       v.src = MEDIA.heroVideo;
-      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.muted = true; v.autoplay = true; v.playsInline = true;
       v.setAttribute("playsinline", "");
       v.setAttribute("preload", "metadata");
       v.poster = MEDIA.heroImage || "";
       var old = heroBox.querySelector("img");
       if (old) old.replaceWith(v); else heroBox.appendChild(v);
+      setupPingPong(v);
     }
 
     var grid = document.getElementById("galGrid");

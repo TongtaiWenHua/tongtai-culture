@@ -192,7 +192,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.24;letter-spa
   writing-mode:vertical-rl;font-size:10.5px;letter-spacing:.42em;color:var(--dim-2);
 }
 .hero-inner{
-  display:grid;grid-template-columns:1.02fr .98fr;
+  display:grid;grid-template-columns:.95fr 1.05fr;
   gap:clamp(24px,4.6vw,72px);align-items:end;width:100%;
 }
 .hero-text{padding-block-end:clamp(30px,5vh,56px)}
@@ -204,7 +204,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.24;letter-spa
 .hero-sub{margin-block-start:clamp(20px,2.4vw,30px);max-width:25em;color:var(--dim);font-size:15px;line-height:2}
 .hero-fig{
   position:relative;overflow:hidden;
-  min-height:clamp(280px,52vh,560px);
+  width:100%;height:clamp(360px,64vh,620px);
   display:grid;place-items:center;
   margin-block-end:clamp(30px,5vh,56px);
   margin-inline-end:calc(-1 * (var(--bleed) - var(--edge-gap)));
@@ -222,7 +222,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.24;letter-spa
 }
 @media (max-width:860px){.seal{width:28px;height:28px;font-size:10px;inset-block-start:12px;inset-inline-end:12px}}
 .hero-fig img{width:100%;height:100%;object-fit:contain;object-position:center 52%;animation:drift 44s var(--ease) infinite alternate}
-.hero-fig video{width:100%;height:100%;max-height:clamp(280px,52vh,560px);object-fit:contain;object-position:center 52%;display:block;background:var(--paper-2)}
+.hero-fig video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 50%;display:block;background:var(--paper-2)}
 @keyframes drift{from{transform:scale(1.01)}to{transform:scale(1.06) translate3d(-.7%,-.5%,0)}}
 .hero-fig-cap{
   position:absolute;inset-block-end:14px;inset-inline-start:16px;
@@ -615,10 +615,10 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .hero-sub{margin-block-start:16px;max-width:none;font-size:14.5px;line-height:1.95}
   /* 窄屏首屏图左右对称满幅，与下方板块图版同一节奏 */
   .hero-fig{
-    min-height:clamp(230px,40vh,340px);margin-block:2px 0;
+    height:clamp(300px,54vh,420px);min-height:0;margin-block:2px 0;
     margin-inline:calc(-1 * var(--gut));
   }
-  .hero-fig video{max-height:240px}
+  .hero-fig video{max-height:none}
   .hero-index{grid-template-columns:1fr 1fr;gap:10px 16px;padding-block:12px 16px;margin-block-start:18px}
   .idx-link{gap:9px;font-size:12.5px}
   .scroll-cue{grid-column:1 / -1;justify-self:start;margin-block-start:2px;font-size:10px}
