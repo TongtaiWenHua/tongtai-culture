@@ -54,24 +54,16 @@
     document.body.classList.toggle("is-rtl", lang === "ar");
   }
 
-  /* 头图短视频：正放到头再倒放、到头再正放的往返循环，避免首尾硬切 */
-  function setupPingPong(v) {
+  /* 头图短视频：自动播一遍后停住，点击可重播；刷新页面后再次自动播放 */
+  function setupHeroVideo(v) {
     v.loop = false;
-    var dir = 1, raf = 0, last = 0;
-    function frame(now) {
-      if (!last) last = now;
-      var dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (dir === 1) {
-        if (v.currentTime >= v.duration - 0.03) { dir = -1; v.pause(); }
-      } else {
-        v.currentTime = Math.max(0, v.currentTime - dt);
-        if (v.currentTime <= 0.03) { dir = 1; v.play().catch(function () {}); }
-      }
-      raf = requestAnimationFrame(frame);
-    }
+    v.style.cursor = "pointer";
+    v.addEventListener("ended", function () { v.pause(); });
+    v.addEventListener("click", function () {
+      if (v.ended) v.currentTime = 0;
+      v.play().catch(function () {});
+    });
     v.play().catch(function () {});
-    raf = requestAnimationFrame(frame);
   }
 
   /* ---------- 图片 / 视频 ---------- */
@@ -92,7 +84,7 @@
       v.poster = MEDIA.heroImage || "";
       var old = heroBox.querySelector("img");
       if (old) old.replaceWith(v); else heroBox.appendChild(v);
-      setupPingPong(v);
+      setupHeroVideo(v);
     }
 
     var grid = document.getElementById("galGrid");
