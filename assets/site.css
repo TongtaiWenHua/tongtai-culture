@@ -209,7 +209,9 @@ html[lang="zh-Hans"] .hero-title,html[lang="zh-Hant"] .hero-title{
   font-size:clamp(34px,4.4vw,62px);line-height:1.18;letter-spacing:.06em;
 }
 html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col{writing-mode:vertical-rl;text-orientation:upright}
-.hero-sub{margin-block-start:0;max-width:20em;color:var(--dim);font-size:15px;line-height:2;align-self:start;margin-block-end:clamp(20px,3.5vh,36px)}
+/* 右列「观天之道」相对左列「执天之行」下移 2 个大字距离（左列为基准不动）；relative top 为物理垂直位移，不受书写模式与入场动画影响 */
+html[lang="zh-Hans"] .hero-title .ht-col:first-child,html[lang="zh-Hant"] .hero-title .ht-col:first-child{position:relative;top:2em}
+.hero-sub{margin-block-start:clamp(48px,11.5vw,170px);max-width:20em;color:var(--dim);font-size:15px;line-height:2;align-self:start;margin-block-end:clamp(20px,3.5vh,36px)}
 .hero-fig{
   position:relative;overflow:hidden;
   width:clamp(280px,24vw,352px);height:clamp(360px,60vh,580px);
@@ -557,6 +559,9 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
 .module-c .mod-plate.narrow{max-width:min(440px,80%);justify-self:center;margin-inline:0;overflow:hidden}
 .module.module-c:nth-child(odd) .mod-plate.narrow{margin-inline-end:0}
 .module-c .mod-plate.narrow img{width:100%;height:auto;object-fit:contain;max-height:clamp(430px,60vh,560px);margin:0 auto}
+/* 主理人人物图单独放大 1/5，不影响书封图尺寸 */
+.module-c .mod-plate.narrow-person{max-width:min(528px,80%)}
+.module-c .mod-plate.narrow-person img{max-height:clamp(516px,72vh,672px)}
 
 .module.module-c .mod-cta{
   grid-column:2;display:flex;justify-content:flex-start;
@@ -621,7 +626,8 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .hero-text{padding-block-end:0}
   .hero .eyebrow{font-size:10.5px;letter-spacing:.26em}
   html[lang="zh-Hans"] .hero-title,html[lang="zh-Hant"] .hero-title{display:block;direction:ltr;writing-mode:horizontal-tb;text-orientation:mixed;height:auto}
-  html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col{display:block;direction:ltr;writing-mode:horizontal-tb}
+  html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col,
+  html[lang="zh-Hans"] .hero-title .ht-col:first-child,html[lang="zh-Hant"] .hero-title .ht-col:first-child{display:block;direction:ltr;writing-mode:horizontal-tb;position:static;top:0;margin-block-start:0;margin-inline-start:0}
   .hero-title{font-size:clamp(31px,8.4vw,42px);max-width:none;line-height:1.3;margin-block-start:16px}
   .hero-title .ht-col{display:block}
   .hero-sub{margin-block-start:16px;margin-block-end:0;max-width:none;font-size:14.5px;line-height:1.95}
