@@ -209,7 +209,7 @@ html[lang="zh-Hans"] .hero-title,html[lang="zh-Hant"] .hero-title{
   font-size:clamp(34px,4.4vw,62px);line-height:1.18;letter-spacing:.06em;
 }
 html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col{writing-mode:vertical-rl;text-orientation:upright}
-/* 左列「观天之道」相对右列「执天之行」下移 2 个大字距离（右列为基准不动）；relative top 为物理垂直位移，不受书写模式与入场动画影响 */
+/* 第一槽位（左列）相对第二槽位（右列）下移 2 个大字距离，错位保留；relative top 为物理垂直位移，不受书写模式与入场动画影响 */
 html[lang="zh-Hans"] .hero-title .ht-col:first-child,html[lang="zh-Hant"] .hero-title .ht-col:first-child{position:relative;top:2em}
 .hero-sub{margin-block-start:clamp(48px,11.5vw,170px);max-width:20em;color:var(--dim);font-size:15px;line-height:2;align-self:start;margin-block-end:clamp(20px,3.5vh,36px)}
 .hero-fig{
