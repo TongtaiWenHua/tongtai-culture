@@ -718,10 +718,10 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
 
 /* 3. 图版：入场后转为极慢的呼吸式推拉，一直不停（纯 transform，GPU 合成） */
 @keyframes plateDrift{
-  from{transform:scale(1.01) translate3d(0,0,0)}
-  to{transform:scale(1.07) translate3d(0,-1.6%,0)}
+  from{transform:scale(1.02) translate3d(0,0,0)}
+  to{transform:scale(1.1) translate3d(0,-2.2%,0)}
 }
-.module-c .mod-plate img{animation:plateDrift 30s ease-in-out infinite alternate}
+.module-c .mod-plate img{animation:plateDrift 18s ease-in-out infinite alternate}
 .module-c .mod-plate{transition:opacity 1s var(--ease)}
 
 /* 3b. 序号：描边由虚变实，随后极缓地呼吸 */
@@ -761,7 +761,7 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
 /* 5. 二级页：页头图缓慢推近，标题上浮 */
 @keyframes fadeOnly{from{opacity:0}to{opacity:1}}
 .phero-media{animation:fadeOnly 1s var(--ease) both}
-.phero-media img{animation:plateDrift 34s ease-in-out infinite alternate}
+.phero-media img{animation:plateDrift 20s ease-in-out infinite alternate}
 .phero-inner{animation:riseIn .9s var(--ease) both;animation-delay:.1s}
 
 /* 6. 卡片/服务/联系项：轻微上浮（沿用 .reveal 的观察器，零新增 JS） */
@@ -771,15 +771,15 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
 /* 7. 手机端：降低幅度、放慢速度，效果一样能看见，耗电更少 */
 @media (max-width:900px){
   .hero-fig img{animation:drift 60s var(--ease) infinite alternate}
-  .module-c .mod-plate img{animation-duration:40s}
-  .phero-media img{animation-duration:46s}
+  .module-c .mod-plate img{animation-duration:24s}
+  .phero-media img{animation-duration:26s}
   body::before{animation-duration:72s}
 }
 
 /* 8. 首页是动效主场；二级、三级页整体弱化，只留“看得见但不抢”的程度 */
-body.page-index .module-c .mod-plate img{animation-duration:26s}
+body.page-index .module-c .mod-plate img{animation-duration:16s}
 body:not(.page-index)::before{animation-duration:112s;opacity:.65}
-body:not(.page-index) .phero-media img{animation-duration:96s}
+body:not(.page-index) .phero-media img{animation-duration:30s}
 body:not(.page-index) .phero-inner{animation-duration:.7s}
 body:not(.page-index) .reveal{transition-duration:.62s}
 body:not(.page-index) .card.reveal,
