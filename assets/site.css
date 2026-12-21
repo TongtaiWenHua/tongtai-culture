@@ -192,21 +192,29 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.24;letter-spa
   writing-mode:vertical-rl;font-size:10.5px;letter-spacing:.42em;color:var(--dim-2);
 }
 .hero-inner{
-  display:grid;grid-template-columns:.95fr 1.05fr;
-  gap:clamp(24px,4.6vw,72px);align-items:end;width:100%;
+  display:grid;grid-template-columns:auto auto auto;
+  gap:clamp(20px,3vw,42px);align-items:start;width:100%;
 }
-.hero-text{padding-block-end:clamp(30px,5vh,56px)}
-.hero h1{
-  margin-block-start:22px;white-space:pre-line;text-wrap:balance;
+.hero-text{display:flex;flex-direction:column;gap:20px;padding-block-end:clamp(20px,3.5vh,36px);align-self:stretch;justify-content:flex-start}
+.hero-title{
+  margin-block-start:22px;
   font-size:clamp(36px,5.9vw,80px);line-height:1.22;letter-spacing:.015em;
-  max-width:9.4em;
 }
-.hero-sub{margin-block-start:clamp(20px,2.4vw,30px);max-width:25em;color:var(--dim);font-size:15px;line-height:2}
+.hero-title .ht-col{display:inline-block;vertical-align:top}
+/* 中文标题竖排：两列并排，右列首句、左列次句；英/阿语保持横排 */
+html[lang="zh-Hans"] .hero-title,html[lang="zh-Hant"] .hero-title{
+  display:grid;grid-template-columns:auto auto;gap:.3em;justify-content:start;direction:rtl;
+  writing-mode:horizontal-tb;
+  margin-block-start:0;
+  font-size:clamp(34px,4.4vw,62px);line-height:1.18;letter-spacing:.06em;
+}
+html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col{writing-mode:vertical-rl;text-orientation:upright}
+.hero-sub{margin-block-start:0;max-width:20em;color:var(--dim);font-size:15px;line-height:2;align-self:start;margin-block-end:clamp(20px,3.5vh,36px)}
 .hero-fig{
   position:relative;overflow:hidden;
-  width:100%;height:clamp(360px,64vh,620px);
-  display:grid;place-items:center;
-  margin-block-end:clamp(30px,5vh,56px);
+  width:clamp(280px,24vw,352px);height:clamp(360px,60vh,580px);
+  display:grid;place-items:center;align-self:start;
+  margin-block-end:clamp(20px,3.5vh,36px);
   margin-inline-end:calc(-1 * (var(--bleed) - var(--edge-gap)));
   background:var(--paper-2);
 }
@@ -546,8 +554,9 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   margin-inline-start:clamp(20px,5vw,120px);
   margin-inline-end:calc(-1 * (var(--bleed) - var(--edge-gap)));
 }
-.module-c .mod-plate.narrow{max-width:880px}
-.module-c .mod-plate.narrow img{aspect-ratio:3/2}
+.module-c .mod-plate.narrow{max-width:min(440px,80%);justify-self:center;margin-inline:0;overflow:hidden}
+.module.module-c:nth-child(odd) .mod-plate.narrow{margin-inline-end:0}
+.module-c .mod-plate.narrow img{width:100%;height:auto;object-fit:contain;max-height:clamp(430px,60vh,560px);margin:0 auto}
 
 .module.module-c .mod-cta{
   grid-column:2;display:flex;justify-content:flex-start;
@@ -611,14 +620,17 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .hero-inner{grid-template-columns:1fr;gap:22px;align-items:start}
   .hero-text{padding-block-end:0}
   .hero .eyebrow{font-size:10.5px;letter-spacing:.26em}
-  .hero h1{font-size:clamp(31px,8.4vw,42px);max-width:none;line-height:1.3;margin-block-start:16px}
-  .hero-sub{margin-block-start:16px;max-width:none;font-size:14.5px;line-height:1.95}
-  /* 窄屏首屏图左右对称满幅，与下方板块图版同一节奏 */
+  html[lang="zh-Hans"] .hero-title,html[lang="zh-Hant"] .hero-title{display:block;direction:ltr;writing-mode:horizontal-tb;text-orientation:mixed;height:auto}
+  html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col{display:block;direction:ltr;writing-mode:horizontal-tb}
+  .hero-title{font-size:clamp(31px,8.4vw,42px);max-width:none;line-height:1.3;margin-block-start:16px}
+  .hero-title .ht-col{display:block}
+  .hero-sub{margin-block-start:16px;margin-block-end:0;max-width:none;font-size:14.5px;line-height:1.95}
+  /* 窄屏首屏视频按竖版比例完整显示，不做方框裁切，左右留白居中 */
   .hero-fig{
-    height:clamp(300px,54vh,420px);min-height:0;margin-block:2px 0;
-    margin-inline:calc(-1 * var(--gut));
+    width:100%;max-width:min(360px,86%);aspect-ratio:540/960;height:auto;min-height:0;
+    margin-block:2px 0;margin-inline:auto;
   }
-  .hero-fig video{max-height:none}
+  .hero-fig video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;max-height:none}
   .hero-index{grid-template-columns:1fr 1fr;gap:10px 16px;padding-block:12px 16px;margin-block-start:18px}
   .idx-link{gap:9px;font-size:12.5px}
   .scroll-cue{grid-column:1 / -1;justify-self:start;margin-block-start:2px;font-size:10px}
@@ -684,7 +696,7 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
 @keyframes plateIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 .hero-text .eyebrow,.hero-text .hero-sub{animation:riseIn .9s var(--ease) both}
 .hero-text .eyebrow{animation-delay:.05s}
-.hero h1{animation:riseIn 1s var(--ease) both;animation-delay:.14s}
+.hero-title{animation:riseIn 1s var(--ease) both;animation-delay:.14s}
 .hero-text .hero-sub{animation-delay:.3s}
 .hero-fig{animation:plateIn 1.4s var(--ease) both;animation-delay:.1s}
 .hero-index .idx-link{animation:riseIn .8s var(--ease) both}
@@ -706,8 +718,8 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
 
 /* 3. 图版：入场后转为极慢的呼吸式推拉，一直不停（纯 transform，GPU 合成） */
 @keyframes plateDrift{
-  from{transform:scale(1.004) translate3d(0,0,0)}
-  to{transform:scale(1.05) translate3d(0,-1.4%,0)}
+  from{transform:scale(1.01) translate3d(0,0,0)}
+  to{transform:scale(1.07) translate3d(0,-1.6%,0)}
 }
 .module-c .mod-plate img{animation:plateDrift 30s ease-in-out infinite alternate}
 .module-c .mod-plate{transition:opacity 1s var(--ease)}
@@ -778,7 +790,7 @@ body:not(.page-index) .gal-item img{transition-duration:.9s}
 body:not(.page-index) .gal-item:hover img{transform:scale(1.02)}
 
 @media (prefers-reduced-motion:reduce){
-  .hero-text .eyebrow,.hero h1,.hero-text .hero-sub,.hero-fig,
+  .hero-text .eyebrow,.hero-title,.hero-text .hero-sub,.hero-fig,
   .hero-index .idx-link,.hero-index .scroll-cue,.phero-media img,.phero-inner{animation:none}
   .module-c .mod-head > *{opacity:1;transform:none;transition:none}
   .module-c .mod-plate img{transform:none;animation:none}
