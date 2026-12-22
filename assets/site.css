@@ -211,13 +211,13 @@ html[lang="zh-Hans"] .hero-title,html[lang="zh-Hant"] .hero-title{
 html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col{writing-mode:vertical-rl;text-orientation:upright}
 /* 第一槽位（左列）相对第二槽位（右列）下移 2 个大字距离，错位保留；relative top 为物理垂直位移，不受书写模式与入场动画影响 */
 html[lang="zh-Hans"] .hero-title .ht-col:first-child,html[lang="zh-Hant"] .hero-title .ht-col:first-child{position:relative;top:2em}
-.hero-sub{margin-block-start:clamp(48px,11.5vw,170px);max-width:20em;color:var(--dim);font-size:15px;line-height:2;align-self:start;margin-block-end:clamp(20px,3.5vh,36px)}
+.hero-sub{margin-block-start:clamp(110px,17vw,250px);max-width:17em;color:var(--dim);font-size:15px;line-height:2;align-self:start;margin-block-end:clamp(20px,3.5vh,36px)}
 .hero-fig{
   position:relative;overflow:hidden;
   width:clamp(280px,24vw,352px);height:clamp(360px,60vh,580px);
   display:grid;place-items:center;align-self:start;
   margin-block-end:clamp(20px,3.5vh,36px);
-  margin-inline-end:calc(-1 * (var(--bleed) - var(--edge-gap)));
+  margin-inline-start:clamp(-180px,-14vw,-40px);
   background:var(--paper-2);
 }
 /* 朱红小印：杂志式的点睛，不做图章堆砌 */
