@@ -327,6 +327,9 @@ html[lang="zh-Hans"] .hero-title .ht-col:last-child,html[lang="zh-Hant"] .hero-t
 /* 竖长人物图：宽度铺满容器、不留两侧米色空边，高度随图完整显示（仅底蕴传承页，独立于全局规则与首页） */
 .phero-media--portrait{display:block;overflow:hidden;max-height:none}
 .phero-media--portrait img{width:100%;height:auto;object-fit:contain;object-position:center top}
+/* 横图：放宽容器高度、完整 contain 不裁上下（仅服务风采页，独立于全局规则与首页） */
+.phero-media--wide{display:block;overflow:hidden;max-height:clamp(300px,46vh,460px)}
+.phero-media--wide img{width:100%;height:auto;object-fit:contain;object-position:center center}
 .phero-inner{order:1;padding-block-end:6px;width:auto;padding-inline:0;max-width:none}
 .crumb{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;color:var(--dim-2)}
 .crumb a{color:var(--dim-2)}
@@ -658,6 +661,8 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .phero-media{order:0;max-height:240px}
   .phero-media--portrait{max-height:none;overflow:hidden}
   .phero-media--portrait img{height:auto}
+  .phero-media--wide{max-height:360px;overflow:hidden}
+  .phero-media--wide img{height:auto}
   .phero h1{font-size:clamp(26px,7.4vw,36px)}
 
   .stats{grid-template-columns:1fr;border-block-end:0}
