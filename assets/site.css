@@ -209,15 +209,15 @@ html[lang="zh-Hans"] .hero-title,html[lang="zh-Hant"] .hero-title{
   font-size:clamp(34px,4.4vw,62px);line-height:1.18;letter-spacing:.06em;
 }
 html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col{writing-mode:vertical-rl;text-orientation:upright}
-/* 第一槽位（左列）相对第二槽位（右列）下移 2 个大字距离，错位保留；relative top 为物理垂直位移，不受书写模式与入场动画影响 */
-html[lang="zh-Hans"] .hero-title .ht-col:first-child,html[lang="zh-Hant"] .hero-title .ht-col:first-child{position:relative;top:2em}
-.hero-sub{margin-block-start:clamp(110px,17vw,250px);max-width:17em;color:var(--dim);font-size:15px;line-height:2;align-self:start;margin-block-end:clamp(20px,3.5vh,36px)}
+/* 第二槽位（右列）相对第一槽位（左列）下移 2 个大字距离，错位保留；relative top 为物理垂直位移，不受书写模式与入场动画影响 */
+html[lang="zh-Hans"] .hero-title .ht-col:last-child,html[lang="zh-Hant"] .hero-title .ht-col:last-child{position:relative;top:2em}
+.hero-sub{margin-block-start:clamp(110px,17vw,250px);max-width:15em;color:var(--dim);font-size:15px;line-height:2;align-self:start;margin-block-end:clamp(20px,3.5vh,36px)}
 .hero-fig{
   position:relative;overflow:hidden;
   width:clamp(280px,24vw,352px);height:clamp(360px,60vh,580px);
   display:grid;place-items:center;align-self:start;
   margin-block-end:clamp(20px,3.5vh,36px);
-  margin-inline-start:clamp(-180px,-14vw,-40px);
+  margin-inline-start:clamp(-80px,-7vw,-20px);
   background:var(--paper-2);
 }
 /* 朱红小印：杂志式的点睛，不做图章堆砌 */
@@ -680,8 +680,9 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .nav-toggle{display:block;margin-inline-start:14px}
   .site-head{gap:8px}
   .lang{margin-inline-start:auto;margin-inline-end:0}
-  /* 抽屉打开时，body 级关闭按钮固定到视口右上，脱离顶栏滤镜层叠，可点击收起 */
-  body.menu-open .menu-close{display:block;position:fixed;top:16px;right:18px;z-index:100;width:38px;height:38px;padding:0;background:none;border:0;cursor:pointer}
+  /* 抽屉打开时，body 级关闭按钮固定到视口右上，脱离顶栏滤镜层叠，可点击收起；圆底保证浅色抽屉上十字清晰可见 */
+  body.menu-open .menu-close{display:block;position:fixed;top:16px;right:18px;z-index:120;width:38px;height:38px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:rgba(250,247,241,.92);cursor:pointer}
+  body.menu-open .menu-close span,body.menu-open .menu-close span::before,body.menu-open .menu-close span::after{background:var(--ink)}
 }
 
 @media (max-width:560px){
