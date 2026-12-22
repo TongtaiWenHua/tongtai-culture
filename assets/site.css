@@ -627,7 +627,8 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .hero .eyebrow{font-size:10.5px;letter-spacing:.26em}
   html[lang="zh-Hans"] .hero-title,html[lang="zh-Hant"] .hero-title{display:block;direction:ltr;writing-mode:horizontal-tb;text-orientation:mixed;height:auto}
   html[lang="zh-Hans"] .hero-title .ht-col,html[lang="zh-Hant"] .hero-title .ht-col,
-  html[lang="zh-Hans"] .hero-title .ht-col:first-child,html[lang="zh-Hant"] .hero-title .ht-col:first-child{display:block;direction:ltr;writing-mode:horizontal-tb;position:static;top:0;margin-block-start:0;margin-inline-start:0}
+  html[lang="zh-Hans"] .hero-title .ht-col:first-child,html[lang="zh-Hant"] .hero-title .ht-col:first-child,
+  html[lang="zh-Hans"] .hero-title .ht-col:last-child,html[lang="zh-Hant"] .hero-title .ht-col:last-child{display:block;direction:ltr;writing-mode:horizontal-tb;position:static;top:0;margin-block-start:0;margin-inline-start:0}
   .hero-title{font-size:clamp(31px,8.4vw,42px);max-width:none;line-height:1.3;margin-block-start:16px}
   .hero-title .ht-col{display:block}
   .hero-sub{margin-block-start:16px;margin-block-end:0;max-width:none;font-size:14.5px;line-height:1.95}
