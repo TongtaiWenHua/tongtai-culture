@@ -408,6 +408,9 @@ html[lang="zh-Hans"] .hero-title .ht-col:last-child,html[lang="zh-Hant"] .hero-t
 .gal-item:hover{opacity:.92}
 .gal-item img{width:100%;height:auto;object-fit:contain;transition:transform 1.4s var(--ease)}
 .gal-item:hover img{transform:scale(1.04)}
+.gal-item--video{cursor:pointer}
+.gal-item--video video{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#1a1713;display:block}
+.gal-video-main{display:block;object-fit:cover}
 .gal-item figcaption{
   padding:12px 2px 0;font-size:11.5px;letter-spacing:.16em;color:var(--dim);
   border-block-start:1px solid var(--line-2);margin-block-start:14px;

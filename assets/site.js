@@ -66,6 +66,20 @@
     v.play().catch(function () {});
   }
 
+  /* 风采页短视频：静默、不自动播，点击播放一遍；播完停住，再次点击可无限重播 */
+  function setupGalleryVideo(v) {
+    v.loop = false;
+    v.muted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.style.cursor = "pointer";
+    v.addEventListener("ended", function () { v.pause(); });
+    v.addEventListener("click", function () {
+      if (v.ended) v.currentTime = 0;
+      v.play().catch(function () {});
+    });
+  }
+
   /* ---------- 图片 / 视频 ---------- */
   function applyMedia() {
     document.querySelectorAll("[data-media]").forEach(function (img) {
@@ -93,16 +107,22 @@
     var grid = document.getElementById("galGrid");
     if (grid && MEDIA.galleryTiles) {
       grid.innerHTML = MEDIA.galleryTiles.map(function (item) {
+        var cap = '<figcaption data-i18n="' + item.cap + '"></figcaption>';
+        if (item.type === "video") {
+          return '<figure class="gal-item gal-item--video" data-full="' + item.src + '">' +
+            '<video src="' + item.src + '" muted playsinline preload="metadata" decoding="async"></video>' + cap + '</figure>';
+        }
         return '<figure class="gal-item" data-full="' + item.img + '">' +
-          '<img src="' + item.img + '" alt="" loading="lazy" decoding="async">' +
-          '<figcaption data-i18n="' + item.cap + '"></figcaption></figure>';
+          '<img src="' + item.img + '" alt="" loading="lazy" decoding="async">' + cap + '</figure>';
       }).join("");
+      grid.querySelectorAll(".gal-item--video video").forEach(setupGalleryVideo);
     }
 
     var slot = document.getElementById("videoSlot");
     if (slot && MEDIA.galleryVideo) {
       slot.classList.remove("video-slot");
-      slot.innerHTML = '<video src="' + MEDIA.galleryVideo + '" controls preload="metadata" playsinline style="width:100%;aspect-ratio:16/9;background:#000"></video>';
+      slot.innerHTML = '<video class="gal-video-main" src="' + MEDIA.galleryVideo + '" muted playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;background:#000"></video>';
+      setupGalleryVideo(slot.querySelector("video"));
     }
 
     var storeBtns = document.querySelectorAll("[data-store]");
@@ -205,6 +225,7 @@
     document.addEventListener("click", function (e) {
       var item = e.target.closest(".gal-item");
       if (item) {
+        if (item.classList.contains("gal-item--video")) return;
         var img = lb.querySelector("img");
         img.src = item.getAttribute("data-full") || (item.querySelector("img") || {}).src;
         lb.classList.add("on");

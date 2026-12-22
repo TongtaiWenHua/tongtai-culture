@@ -810,19 +810,21 @@ window.SITE_MEDIA = {
    "cap": "g.c1"
   },
   {
-   "img": "assets/img/heritage-alt.webp",
+   "img": "assets/img/gal-2.webp",
    "cap": "g.c2"
   },
   {
-   "img": "assets/img/objects.webp",
+   "img": "assets/img/gal-3.webp",
    "cap": "g.c3"
   },
   {
-   "img": "assets/img/brush.webp",
+   "type": "video",
+   "src": "assets/video/gal-v-666.mp4",
    "cap": "g.c4"
   },
   {
-   "img": "assets/img/bagua-alt.webp",
+   "type": "video",
+   "src": "assets/video/gal-v-555.mp4",
    "cap": "g.c5"
   },
   {
@@ -830,7 +832,7 @@ window.SITE_MEDIA = {
    "cap": "g.c6"
   }
  ],
- "galleryVideo": "",
+ "galleryVideo": "assets/video/gallery-video.mp4",
  "storeUrl": "",
  "contacts": {
   "whatsapp": "https://wa.me/8615314425232",
