@@ -836,3 +836,31 @@ body:not(.page-index) .gal-item:hover img{transform:scale(1.02)}
 
 
 
+
+/* ============ 管理端 / 统计（site-admin.js） ============ */
+.tt-fab{position:fixed;right:10px;bottom:10px;z-index:1200;opacity:.28;font-size:12px;line-height:1;padding:6px 10px;border:1px solid rgba(120,120,120,.35);background:rgba(255,255,255,.7);color:#666;border-radius:14px;cursor:pointer}
+.tt-fab:hover{opacity:.85}
+.tt-mask{position:fixed;inset:0;z-index:1300;background:rgba(20,20,20,.5);display:flex;align-items:center;justify-content:center;padding:18px}
+.tt-mask[hidden]{display:none}
+.tt-card{width:min(420px,92vw);max-height:82vh;overflow:auto;background:#fff;border-radius:14px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.tt-brand{font-size:16px;font-weight:700;margin-bottom:14px;color:#2b2b2b}
+.tt-form label{display:block;font-size:13px;color:#555;margin:10px 0 6px}
+.tt-form input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #d9d9d9;border-radius:10px;font-size:14px}
+.tt-btn{margin-top:14px;width:100%;padding:11px 14px;border:0;border-radius:10px;background:#6b4f2a;color:#fff;font-size:14px;cursor:pointer}
+.tt-btn.ghost{background:#f1f1f1;color:#444;margin-top:10px}
+.tt-msg{margin-top:10px;font-size:12px;color:#a33}
+.tt-hint{font-size:12px;color:#666;line-height:1.6}
+.tt-hint.mt8{margin-top:8px}
+.tt-actions{margin-top:4px}
+.tt-panel-tabs{display:flex;gap:8px;margin-bottom:12px}
+.tt-panel-tabs button{border:1px solid #ddd;background:#f7f7f7;color:#555;padding:6px 12px;border-radius:8px;font-size:13px;cursor:pointer}
+.tt-panel-tabs button.on{background:#6b4f2a;color:#fff;border-color:#6b4f2a}
+.tt-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.tt-table th,.tt-table td{border-bottom:1px solid #eee;padding:7px 6px;text-align:left}
+.tt-days{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tt-days span{font-size:12px;color:#444;background:#f5f0e8;padding:5px 9px;border-radius:8px}
+/* 登录后页面可编辑元素的轻量提示 */
+.tt-admin [data-i18n].tt-editable{outline:1px dashed rgba(107,79,42,.35);outline-offset:3px;border-radius:4px}
+.tt-admin [data-i18n].tt-editable:focus{outline-color:#6b4f2a;background:rgba(107,79,42,.06)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:1400;background:rgba(30,30,30,.9);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
