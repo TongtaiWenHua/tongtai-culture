@@ -175,7 +175,8 @@
     });
 
     shell.actions.querySelector('[data-act="skipbio"]').addEventListener("click", function () {
-      api("/api/admin/login", { password: lastPwd, skipBio: true }).then(function (j) {
+      var pwd = form.password.value || lastPwd;
+      api("/api/admin/login", { password: pwd, skipBio: true }).then(function (j) {
         if (j.token) { token = j.token; localStorage.setItem(LS_TOKEN, token); admin = true; afterLogin(); }
       }).catch(function (err) { showMsg(err.message || "口令不正确"); });
     });
