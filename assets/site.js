@@ -4,6 +4,8 @@
 
   var I18N = window.SITE_I18N || {};
   var MEDIA = window.SITE_MEDIA || {};
+  /* 后端下发的文案覆盖字典（管理员编辑后保存，四语 key→文案） */
+  window.TT_COPY = window.TT_COPY || {};
   var LANGS = ["zh-Hans", "zh-Hant", "en", "ar"];
   var FALLBACK = I18N["zh-Hans"] || {};
 
@@ -32,16 +34,18 @@
     current = lang;
     localStorage.setItem("tt_lang", lang);
     var dict = I18N[lang] || FALLBACK;
+    var copy = (window.TT_COPY && window.TT_COPY[lang]) || {};
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i18n")];
-      if (v == null) v = FALLBACK[el.getAttribute("data-i18n")];
+      var k = el.getAttribute("data-i18n");
+      var v = copy[k] != null ? copy[k] : (dict[k] != null ? dict[k] : FALLBACK[k]);
       if (v != null) el.textContent = v;
     });
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
-      var v = dict[el.getAttribute("data-i18n-ph")];
+      var k = el.getAttribute("data-i18n-ph");
+      var v = copy[k] != null ? copy[k] : dict[k];
       if (v != null) el.setAttribute("placeholder", v);
     });
     if (dict["meta.title"]) document.title = dict["meta.title"];
@@ -273,6 +277,10 @@
     initLightbox();
     initPlaceholders();
   }
+
+  /* 供管理脚本调用：按当前语言重渲染文案、读取当前语言 */
+  window.ttRelang = function () { applyLang(current); };
+  window.ttGetLang = function () { return current; };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
