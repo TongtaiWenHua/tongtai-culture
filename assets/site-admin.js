@@ -14,6 +14,7 @@
   var token = localStorage.getItem(LS_TOKEN) || "";
   var admin = !!token;
   var saveTimer = null;
+  var copyReady = null;
 
   /* ---------- 工具 ---------- */
   function installId() {
@@ -34,6 +35,28 @@
         if (!r.ok) throw new Error(j.message || ("HTTP " + r.status));
         return j;
       });
+    });
+  }
+
+  /* 启动时校验本地残留 token 是否仍然有效；过期则清除并退出管理态 */
+  function verifyToken() {
+    if (!token) return Promise.resolve(false);
+    return api("/api/admin/content").then(function () {
+      return true;
+    }).catch(function () {
+      localStorage.removeItem(LS_TOKEN);
+      token = ""; admin = false;
+      return false;
+    });
+  }
+
+  function logoutLocal() {
+    localStorage.removeItem(LS_TOKEN);
+    token = ""; admin = false;
+    document.body.classList.remove("tt-admin");
+    document.querySelectorAll("[contenteditable]").forEach(function (el) {
+      el.removeAttribute("contenteditable");
+      el.classList.remove("tt-editable");
     });
   }
 
@@ -64,12 +87,13 @@
 
   /* ---------- 后端文案覆盖字典 ---------- */
   function loadCopy() {
-    fetch(API + "/api/culture/copy").then(function (r) { return r.json(); }).then(function (j) {
+    copyReady = fetch(API + "/api/culture/copy").then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.copy) {
         window.TT_COPY = j.copy;
         if (window.ttRelang) window.ttRelang();
       }
     }).catch(function () {});
+    return copyReady;
   }
 
   /* ---------- WebAuthn 指纹辅助 ---------- */
@@ -210,8 +234,7 @@
     });
 
     shell.actions.querySelector('[data-act="logout"]').addEventListener("click", function () {
-      localStorage.removeItem(LS_TOKEN); token = ""; admin = false;
-      document.body.classList.remove("tt-admin");
+      logoutLocal();
       shell.mask.hidden = true; toast("已退出管理模式");
     });
     shell.actions.querySelector('[data-act="resetbio"]').addEventListener("click", function () {
@@ -234,6 +257,7 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.setAttribute("contenteditable", "true");
       el.classList.add("tt-editable");
+      el.addEventListener("input", scheduleSave);
       el.addEventListener("blur", scheduleSave);
     });
   }
@@ -251,12 +275,26 @@
   function scheduleSave() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      var copy = collectCopy();
-      api("/api/admin/culture-copy", { copy: copy }).then(function () {
+      var afterReady = copyReady ? copyReady : Promise.resolve();
+      afterReady.then(function () {
+        var copy = collectCopy();
+        return api("/api/admin/culture-copy", { copy: copy });
+      }).then(function () {
         showMsg("已保存");
+        toast("已保存");
         if (window.ttRelang) window.ttRelang();
-      }).catch(function (err) { showMsg("保存失败：" + err.message); });
-    }, 800);
+      }).catch(function (err) {
+        var msg = (err && err.message) || "保存失败";
+        if (/401|过期|登录/i.test(msg)) {
+          logoutLocal();
+          showMsg("登录已过期，请重新进入管理模式");
+          toast("登录已过期，请重新登录");
+        } else {
+          showMsg("保存失败：" + msg);
+          toast("保存失败：" + msg);
+        }
+      });
+    }, 500);
   }
 
   function renderCopyView() {
@@ -303,7 +341,10 @@
       if (ch) report("site_contact_" + ch.getAttribute("data-channel"));
     });
 
-    if (admin) bindEditable();
+    /* 先校验本地残留 token 是否仍有效，有效才进入可编辑态 */
+    verifyToken().then(function (ok) {
+      if (ok) bindEditable();
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
