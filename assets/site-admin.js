@@ -302,7 +302,17 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.setAttribute("contenteditable", "true");
       el.classList.add("tt-editable");
-      el.addEventListener("input", scheduleSave);
+      el.addEventListener("compositionstart", function () { el._ttComposing = true; });
+      el.addEventListener("compositionend", function () {
+        el._ttComposing = false;
+        scheduleSave();
+      });
+      el.addEventListener("input", function (e) {
+        // 中文/日文输入法组词、选字、标点提交期间不触发保存，避免打断输入
+        if (e && (e.isComposing || e.keyCode === 229)) return;
+        if (el._ttComposing) return;
+        scheduleSave();
+      });
       el.addEventListener("blur", scheduleSave);
     });
   }
@@ -327,7 +337,8 @@
       }).then(function () {
         showMsg("已保存");
         toast("已保存");
-        if (window.ttRelang) window.ttRelang();
+        // 保存后不再调用 ttRelang 整页重绘：它会用 textContent 重建正在编辑的元素，
+        // 使光标跳回行首并打断中文输入法组词/标点。当前 DOM 即最新内容，刷新后由后端字典应用。
       }).catch(function (err) {
         var msg = (err && err.message) || "保存失败";
         if (/401|过期|登录/i.test(msg)) {
