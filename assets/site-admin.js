@@ -1,6 +1,6 @@
 /* 通泰文化 · 宣传站管理与统计
  *  - 访问统计：页面浏览 / 渠道点击，上报到共用后端
- *  - 管理入口：口令（tonGTai2612）+ 本机指纹两步；跨站环境指纹不可用时可仅口令登录
+ *  - 管理入口：口令直接登录（skipBio）；本机指纹受 WebAuthn rpId 须与页面同域限制，跨域/备用域名下不强制，失败自动回退口令
  *  - 文案覆盖：登录后页面内可改文字，保存到后端下发的文案覆盖字典，访客刷新即见
  * 说明：本脚本只做前端交互，鉴权与数据落库均在后端完成。
  */
@@ -177,32 +177,66 @@
       '<input type="password" name="password" autocomplete="current-password" placeholder="请输入管理口令" required>' +
       '<button class="tt-btn" type="submit">验证口令并进入</button>' +
       "</form>";
-    shell.actions.innerHTML = '<button class="tt-btn ghost" type="button" data-act="skipbio">仅用口令登录</button>';
+    shell.actions.innerHTML = "";
     showMsg("");
 
     var form = shell.body.querySelector("#tt-login-form");
-    var lastPwd = "";
+
+    function saveTokenAndEnter(j) {
+      if (j && j.token) {
+        token = j.token;
+        localStorage.setItem(LS_TOKEN, token);
+        admin = true;
+        afterLogin();
+        return true;
+      }
+      return false;
+    }
+
+    // 口令直接登录：后端校验口令通过后，skipBio 直接签发 token。
+    // 不再把指纹作为必经步骤——WebAuthn 要求 rpId 与当前页面域名一致，
+    // 而宣传站经 GitHub Pages / 自定义域名访问、接口在另一域名，跨域时系统
+    // 指纹弹窗不会拉起、直接报 rpId 错误，会把用户挡在登录门外。
+    function passwordLogin(pwd) {
+      return api("/api/admin/login", { password: pwd, skipBio: true }).then(function (j) {
+        if (saveTokenAndEnter(j)) return;
+        return bioFallback(pwd, j);
+      });
+    }
+
+    // 仅当后端返回指纹挑战、且 rpId 与当前页面同域（或为其可注册后缀）时才尝试；
+    // 任何指纹失败/取消/不兼容都自动回退到口令登录，绝不卡住进入。
+    function bioFallback(pwd, info) {
+      function fallback() {
+        return api("/api/admin/login", { password: pwd, skipBio: true }).then(function (j) {
+          if (!saveTokenAndEnter(j)) throw new Error("登录失败");
+        });
+      }
+      var host = info && info.host;
+      var loc = String(location.hostname || "").toLowerCase();
+      var rpOk = !!host && (host === loc || loc.endsWith("." + String(host).toLowerCase()));
+      if (!window.PublicKeyCredential || !rpOk) {
+        return fallback().catch(function (err) {
+          showMsg((err && err.message) || "口令不正确，或无法连接服务");
+        });
+      }
+      showMsg("请在系统弹窗中按提示验证指纹 / 面容…");
+      return bioLogin(info).then(function () { afterLogin(); }).catch(function () {
+        showMsg("指纹不可用，已改用口令登录…");
+        return fallback().catch(function (err) {
+          showMsg((err && err.message) || "口令不正确");
+        });
+      });
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      lastPwd = form.password.value;
-      api("/api/admin/login", { password: lastPwd }).then(function (j) {
-        if (j.token) { token = j.token; localStorage.setItem(LS_TOKEN, token); admin = true; afterLogin(); return; }
-        if (!window.PublicKeyCredential) { showMsg("本机浏览器不支持指纹，可点下方仅口令登录。"); return; }
-        showMsg("请在系统弹窗中按提示验证指纹 / 面容…");
-        bioLogin(j).then(function () { afterLogin(); }).catch(function (err) {
-          var nm = (err && err.name) || "";
-          showMsg(nm === "NotAllowedError" || nm === "AbortError"
-            ? "指纹已取消或跨站不可用，可点下方仅口令登录。"
-            : "指纹未通过：" + (err && err.message ? err.message : "未知"));
-        });
-      }).catch(function (err) { showMsg(err.message || "无法连接服务"); });
-    });
-
-    shell.actions.querySelector('[data-act="skipbio"]').addEventListener("click", function () {
-      var pwd = form.password.value || lastPwd;
-      api("/api/admin/login", { password: pwd, skipBio: true }).then(function (j) {
-        if (j.token) { token = j.token; localStorage.setItem(LS_TOKEN, token); admin = true; afterLogin(); }
-      }).catch(function (err) { showMsg(err.message || "口令不正确"); });
+      var pwd = form.password.value;
+      if (!pwd) { showMsg("请输入管理口令"); return; }
+      showMsg("正在验证…");
+      passwordLogin(pwd).catch(function (err) {
+        showMsg((err && err.message) || "口令不正确，或无法连接服务");
+      });
     });
   }
 
