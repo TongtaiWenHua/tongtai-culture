@@ -13,7 +13,10 @@
 
   var token = localStorage.getItem(LS_TOKEN) || "";
   var admin = !!token;
-  var browseMode = false; // 临时浏览模式：移除可编辑态，链接/抽屉/滚动完全按访客方式工作
+  // 临时浏览模式：移除可编辑态，链接/抽屉/滚动完全按访客方式工作；
+  // 用 sessionStorage 在同一次标签会话的页面跳转间保持，关闭标签后自动回到编辑态
+  var browseMode = false;
+  try { browseMode = sessionStorage.getItem("tt_browse") === "1"; } catch (e) {}
   var saveTimer = null;
   var copyReady = null;
 
@@ -54,6 +57,7 @@
   function logoutLocal() {
     localStorage.removeItem(LS_TOKEN);
     token = ""; admin = false; browseMode = false;
+    try { sessionStorage.removeItem("tt_browse"); } catch (e) {}
     document.body.classList.remove("tt-admin");
     document.querySelectorAll("[contenteditable]").forEach(function (el) {
       el.removeAttribute("contenteditable");
@@ -82,6 +86,7 @@
   function enterBrowseMode() {
     flushSave(); // 切换前先把未保存的改动落库
     browseMode = true;
+    try { sessionStorage.setItem("tt_browse", "1"); } catch (e) {}
     closeMobileMenu();
     var lb = document.getElementById("lightbox");
     if (lb) lb.classList.remove("on");
@@ -96,6 +101,7 @@
 
   function exitBrowseMode() {
     browseMode = false;
+    try { sessionStorage.removeItem("tt_browse"); } catch (e) {}
     bindEditable();
     updateModeUI();
     toast("已回到编辑模式：普通文字点一下即可改，链接文字双击修改");
@@ -302,6 +308,7 @@
 
   function afterLogin() {
     browseMode = false;
+    try { sessionStorage.removeItem("tt_browse"); } catch (e) {}
     bindEditable();
     openPanel();
     toast("已进入管理模式：点文字改字；点链接会跳转，双击链接文字可改");
@@ -528,6 +535,7 @@
   /* ---------- 启动 ---------- */
   function init() {
     shell = buildShell();
+    updateModeUI();
     loadCopy();
     trackPage();
 
@@ -545,9 +553,14 @@
       if (ch) report("site_contact_" + ch.getAttribute("data-channel"));
     });
 
-    /* 先校验本地残留 token 是否仍有效，有效才进入可编辑态 */
+    /* 先校验本地残留 token 是否仍有效；有效时按浏览/编辑模式决定是否绑定可编辑态 */
     verifyToken().then(function (ok) {
-      if (ok) bindEditable();
+      if (!ok) return;
+      if (browseMode) {
+        updateModeUI(); // 会话内处于临时浏览：翻页后保持非编辑态，FAB 显示“编辑”供返回
+      } else {
+        bindEditable();
+      }
     });
   }
 
