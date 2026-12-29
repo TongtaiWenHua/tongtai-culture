@@ -154,6 +154,7 @@
     mask.className = "tt-mask"; mask.hidden = true;
     mask.innerHTML =
       '<div class="tt-card" role="dialog" aria-modal="true">' +
+      '<button type="button" class="tt-close" data-act="close" aria-label="关闭">×</button>' +
       '<div class="tt-brand">通泰文化 · 管理端</div>' +
       '<div class="tt-body" data-role="body"></div>' +
       '<div class="tt-msg" data-role="msg"></div>' +
@@ -161,6 +162,8 @@
       "</div>";
     document.body.appendChild(mask);
 
+    mask.querySelector('[data-act="close"]').addEventListener("click", closeMask);
+    mask.addEventListener("click", function (e) { if (e.target === mask) closeMask(); });
     fab.addEventListener("click", function () { admin ? openPanel() : openLogin(); });
     return { fab: fab, mask: mask, body: mask.querySelector('[data-role="body"]'), msg: mask.querySelector('[data-role="msg"]'), actions: mask.querySelector('[data-role="actions"]') };
   }
@@ -168,6 +171,9 @@
   var shell = null;
 
   function showMsg(text) { shell.msg.textContent = text || ""; }
+
+  // 仅关闭浮层，不退出登录、不取消页面上的可编辑状态；用户可直接点页面文字改字
+  function closeMask() { if (shell) shell.mask.hidden = true; }
 
   function openLogin() {
     shell.mask.hidden = false;
@@ -253,11 +259,12 @@
       '<button type="button" data-tab="edit" class="on">文案编辑</button>' +
       '<button type="button" data-tab="stats">访问统计</button>' +
       "</div>" +
-      '<div data-pane="edit" class="tt-pane"><p class="tt-hint">直接在页面上点击文字即可修改；改动自动保存到后端，访客刷新后可见。</p><div id="tt-copy-view"></div></div>' +
+      '<div data-pane="edit" class="tt-pane"><p class="tt-hint">点下方「完成，去页面改字」关闭本窗，再直接点击网页上的文字即可修改；改动自动保存，访客刷新后可见。</p><div id="tt-copy-view"></div></div>' +
       '<div data-pane="stats" class="tt-pane" hidden><div id="tt-stats">加载中…</div></div>';
     shell.actions.innerHTML =
-      '<button class="tt-btn ghost" type="button" data-act="resetbio">解绑本机指纹</button>' +
-      '<button class="tt-btn ghost" type="button" data-act="logout">退出登录</button>';
+      '<button class="tt-btn done" type="button" data-act="done">完成，去页面改字</button>' +
+      '<button class="tt-btn ghost" type="button" data-act="logout">退出登录</button>' +
+      '<button class="tt-btn mini" type="button" data-act="resetbio">解绑本机指纹</button>';
     showMsg("");
 
     shell.body.querySelector(".tt-panel-tabs").addEventListener("click", function (e) {
@@ -267,6 +274,10 @@
       if (b.dataset.tab === "stats") loadStats();
     });
 
+    shell.actions.querySelector('[data-act="done"]').addEventListener("click", function () {
+      closeMask();
+      toast("现在可直接点页面文字修改，自动保存；点右下角「管理」可重开本窗");
+    });
     shell.actions.querySelector('[data-act="logout"]').addEventListener("click", function () {
       logoutLocal();
       shell.mask.hidden = true; toast("已退出管理模式");
@@ -368,6 +379,11 @@
     shell = buildShell();
     loadCopy();
     trackPage();
+
+    /* Esc 关闭浮层（不退出登录） */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && shell && !shell.mask.hidden) closeMask();
+    });
 
     /* 渠道点击上报 */
     document.addEventListener("click", function (e) {
