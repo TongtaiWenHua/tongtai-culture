@@ -38,10 +38,15 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
+    var activeEl = document.activeElement;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
       var v = copy[k] != null ? copy[k] : (dict[k] != null ? dict[k] : FALLBACK[k]);
-      if (v != null) el.textContent = v;
+      if (v == null) return;
+      // 正在编辑（含中文输入法组词/选字）的元素不要重写文本，否则光标跳回行首、
+      // 并打断输入法组合，导致顿号等标点提交失败而回退成斜杠
+      if (activeEl && (el === activeEl || el.contains(activeEl))) return;
+      if (el.textContent !== v) el.textContent = v;
     });
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
       var k = el.getAttribute("data-i18n-ph");
