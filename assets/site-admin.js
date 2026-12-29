@@ -13,6 +13,7 @@
 
   var token = localStorage.getItem(LS_TOKEN) || "";
   var admin = !!token;
+  var browseMode = false; // 临时浏览模式：移除可编辑态，链接/抽屉/滚动完全按访客方式工作
   var saveTimer = null;
   var copyReady = null;
 
@@ -52,12 +53,52 @@
 
   function logoutLocal() {
     localStorage.removeItem(LS_TOKEN);
-    token = ""; admin = false;
+    token = ""; admin = false; browseMode = false;
     document.body.classList.remove("tt-admin");
     document.querySelectorAll("[contenteditable]").forEach(function (el) {
       el.removeAttribute("contenteditable");
-      el.classList.remove("tt-editable");
+      el.classList.remove("tt-editable", "tt-linktext");
     });
+    if (shell) updateModeUI();
+  }
+
+  // 关闭可能仍打开的手机端导航抽屉，避免与管理浮层叠加、背景滚动被锁
+  function closeMobileMenu() {
+    document.body.classList.remove("menu-open");
+    var head = document.querySelector(".site-head");
+    if (head) head.classList.remove("menu-open");
+    document.body.style.overflow = "";
+    var ov = document.querySelector(".menu-overlay");
+    if (ov) ov.classList.remove("on");
+  }
+
+  function updateModeUI() {
+    if (!shell) return;
+    shell.modeBtn.hidden = !(admin && !browseMode);
+    shell.fab.textContent = browseMode ? "编辑" : "管理";
+    shell.fab.setAttribute("aria-label", browseMode ? "返回文案编辑" : "管理入口");
+  }
+
+  function enterBrowseMode() {
+    flushSave(); // 切换前先把未保存的改动落库
+    browseMode = true;
+    closeMobileMenu();
+    var lb = document.getElementById("lightbox");
+    if (lb) lb.classList.remove("on");
+    document.body.classList.remove("tt-admin");
+    document.querySelectorAll("[contenteditable]").forEach(function (el) {
+      el.removeAttribute("contenteditable");
+      el.classList.remove("tt-editable", "tt-linktext");
+    });
+    updateModeUI();
+    toast("已切换为浏览模式，可正常点链接、滑动页面；点右下角「编辑」返回改字");
+  }
+
+  function exitBrowseMode() {
+    browseMode = false;
+    bindEditable();
+    updateModeUI();
+    toast("已回到编辑模式：普通文字点一下即可改，链接文字双击修改");
   }
 
   function toast(msg) {
@@ -150,6 +191,13 @@
     fab.setAttribute("aria-label", "管理入口");
     document.body.appendChild(fab);
 
+    // 编辑态下的“临时浏览”开关：退出 contenteditable，链接/抽屉/滚动恢复访客行为
+    var modeBtn = document.createElement("button");
+    modeBtn.className = "tt-mode"; modeBtn.type = "button"; modeBtn.textContent = "浏览";
+    modeBtn.setAttribute("aria-label", "临时退出编辑，正常点击链接和滑动页面");
+    modeBtn.hidden = true;
+    document.body.appendChild(modeBtn);
+
     var mask = document.createElement("div");
     mask.className = "tt-mask"; mask.hidden = true;
     mask.innerHTML =
@@ -164,8 +212,13 @@
 
     mask.querySelector('[data-act="close"]').addEventListener("click", closeMask);
     mask.addEventListener("click", function (e) { if (e.target === mask) closeMask(); });
-    fab.addEventListener("click", function () { admin ? openPanel() : openLogin(); });
-    return { fab: fab, mask: mask, body: mask.querySelector('[data-role="body"]'), msg: mask.querySelector('[data-role="msg"]'), actions: mask.querySelector('[data-role="actions"]') };
+    fab.addEventListener("click", function () {
+      if (!admin) return openLogin();
+      if (browseMode) return exitBrowseMode();
+      openPanel();
+    });
+    modeBtn.addEventListener("click", enterBrowseMode);
+    return { fab: fab, modeBtn: modeBtn, mask: mask, body: mask.querySelector('[data-role="body"]'), msg: mask.querySelector('[data-role="msg"]'), actions: mask.querySelector('[data-role="actions"]') };
   }
 
   var shell = null;
@@ -176,6 +229,7 @@
   function closeMask() { if (shell) shell.mask.hidden = true; }
 
   function openLogin() {
+    closeMobileMenu();
     shell.mask.hidden = false;
     shell.body.innerHTML =
       '<form id="tt-login-form" class="tt-form">' +
@@ -247,22 +301,25 @@
   }
 
   function afterLogin() {
+    browseMode = false;
     bindEditable();
     openPanel();
-    toast("已进入管理模式，可直接修改页面文字");
+    toast("已进入管理模式：点文字改字；点链接会跳转，双击链接文字可改");
   }
 
   function openPanel() {
+    closeMobileMenu();
     shell.mask.hidden = false;
     shell.body.innerHTML =
       '<div class="tt-panel-tabs">' +
       '<button type="button" data-tab="edit" class="on">文案编辑</button>' +
       '<button type="button" data-tab="stats">访问统计</button>' +
       "</div>" +
-      '<div data-pane="edit" class="tt-pane"><p class="tt-hint">点下方「完成，去页面改字」关闭本窗，再直接点击网页上的文字即可修改；改动自动保存，访客刷新后可见。</p><div id="tt-copy-view"></div></div>' +
+      '<div data-pane="edit" class="tt-pane"><p class="tt-hint">点下方「完成，去页面改字」关闭本窗，再直接点击网页上的文字即可修改，改动自动保存。<br>导航、按钮等<strong>链接文字：单击跳转页面，双击可修改文字</strong>；若想正常翻页或滑动，可点「临时浏览」或右下角「浏览」按钮退出编辑态。</p><div id="tt-copy-view"></div></div>' +
       '<div data-pane="stats" class="tt-pane" hidden><div id="tt-stats">加载中…</div></div>';
     shell.actions.innerHTML =
       '<button class="tt-btn done" type="button" data-act="done">完成，去页面改字</button>' +
+      '<button class="tt-btn ghost" type="button" data-act="browse">临时浏览（正常点链接 / 滑动页面）</button>' +
       '<button class="tt-btn ghost" type="button" data-act="logout">退出登录</button>' +
       '<button class="tt-btn mini" type="button" data-act="resetbio">解绑本机指纹</button>';
     showMsg("");
@@ -277,6 +334,10 @@
     shell.actions.querySelector('[data-act="done"]').addEventListener("click", function () {
       closeMask();
       toast("现在可直接点页面文字修改，自动保存；点右下角「管理」可重开本窗");
+    });
+    shell.actions.querySelector('[data-act="browse"]').addEventListener("click", function () {
+      closeMask();
+      enterBrowseMode();
     });
     shell.actions.querySelector('[data-act="logout"]').addEventListener("click", function () {
       logoutLocal();
@@ -302,6 +363,9 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.setAttribute("contenteditable", "true");
       el.classList.add("tt-editable");
+      // 事件只绑一次：浏览/编辑模式来回切换时只改 contenteditable 属性，避免重复触发保存
+      if (el._ttBound) return;
+      el._ttBound = true;
       el.addEventListener("compositionstart", function () { el._ttComposing = true; });
       el.addEventListener("compositionend", function () {
         el._ttComposing = false;
@@ -314,7 +378,63 @@
         scheduleSave();
       });
       el.addEventListener("blur", scheduleSave);
+      // 链接/按钮内的文字：单击优先跳转，双击才进入改字，避免管理态把导航“锁死”
+      if (el.closest && el.closest("a")) bindLinkEdit(el);
     });
+    updateModeUI();
+  }
+
+  // 链接文字的点击分流：
+  //  - 尚未聚焦该文字时，单击延迟约 260ms 执行跳转（给双击留判定窗口），双击则取消跳转并全选文字进入编辑；
+  //  - 已经聚焦正在改字时，点击只用于移动光标/选字，不跳转；
+  //  - 修饰键点击（Ctrl/Cmd 新开标签等）直接放行浏览器默认行为；
+  //  - 浏览模式下所有处理短路，完全按访客方式点击。
+  function bindLinkEdit(el) {
+    el.classList.add("tt-linktext");
+    var timer = null;
+    function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+
+    el.addEventListener("mousedown", function (e) {
+      if (browseMode || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (el.contains(document.activeElement)) return; // 已在编辑：允许放置光标
+      e.preventDefault(); // 阻止本次按下直接把光标放进链接文字，否则单击会被编辑区吞掉
+    }, true);
+
+    el.addEventListener("click", function (e) {
+      if (browseMode) return;
+      var a = el.closest("a");
+      if (!a) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (el.contains(document.activeElement)) return; // 编辑中：放行光标操作
+      e.preventDefault();
+      clearTimer();
+      timer = setTimeout(function () {
+        timer = null;
+        if (a.getAttribute("aria-disabled") === "true") return; // 占位链接：由站点提示“即将上线”
+        var href = a.getAttribute("href");
+        if (a.target === "_blank" || (href && /^https?:\/\//i.test(href))) {
+          var win = window.open(a.href, a.target === "_blank" ? "_blank" : "_self", "noopener");
+          if (!win) location.href = a.href; // 弹窗被拦截时退化为当前页跳转
+        } else if (href && href !== "#") {
+          location.href = a.href;
+        }
+      }, 260);
+    }, true);
+
+    el.addEventListener("dblclick", function (e) {
+      if (browseMode) return;
+      e.preventDefault();
+      e.stopPropagation();
+      clearTimer();
+      el.focus();
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (_) {}
+    }, true);
   }
 
   function collectCopy() {
@@ -327,14 +447,27 @@
     return window.TT_COPY;
   }
 
+  function postCopy(keepalive) {
+    var afterReady = copyReady ? copyReady : Promise.resolve();
+    return afterReady.then(function () {
+      var copy = collectCopy();
+      if (keepalive && token) {
+        // 页面跳转/关闭前的最后一次保存：keepalive 让请求在卸载后仍能发出
+        return fetch(API + "/api/admin/culture-copy", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ copy: copy }),
+          keepalive: true
+        }).then(function (r) { return r.json().catch(function () { return {}; }); });
+      }
+      return api("/api/admin/culture-copy", { copy: copy });
+    });
+  }
+
   function scheduleSave() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      var afterReady = copyReady ? copyReady : Promise.resolve();
-      afterReady.then(function () {
-        var copy = collectCopy();
-        return api("/api/admin/culture-copy", { copy: copy });
-      }).then(function () {
+      postCopy(false).then(function () {
         showMsg("已保存");
         toast("已保存");
         // 保存后不再调用 ttRelang 整页重绘：它会用 textContent 重建正在编辑的元素，
@@ -351,6 +484,13 @@
         }
       });
     }, 500);
+  }
+
+  // 立即保存（切换浏览模式、页面跳转/关闭前调用），避免防抖未触发就离开导致最后几个字丢失
+  function flushSave() {
+    clearTimeout(saveTimer);
+    if (!admin) return Promise.resolve();
+    return postCopy(true).catch(function () {});
   }
 
   function renderCopyView() {
@@ -395,6 +535,9 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && shell && !shell.mask.hidden) closeMask();
     });
+
+    /* 离开页面（点链接跳转/关闭标签）前把待保存内容立即发出 */
+    window.addEventListener("pagehide", function () { if (admin) flushSave(); });
 
     /* 渠道点击上报 */
     document.addEventListener("click", function (e) {
