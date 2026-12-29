@@ -174,16 +174,23 @@
 
     var toggle = head.querySelector(".nav-toggle");
     if (toggle) {
+      // 抽屉遮罩：点击抽屉外的暗区即可关闭，避免菜单打开后背景被锁、用户误以为“卡住”
+      var overlay = document.createElement("div");
+      overlay.className = "menu-overlay";
+      document.body.appendChild(overlay);
       var closeMenu = function () {
         head.classList.remove("menu-open");
         document.body.classList.remove("menu-open");
         document.body.style.overflow = "";
+        overlay.classList.remove("on");
       };
       toggle.addEventListener("click", function () {
         var open = head.classList.toggle("menu-open");
         document.body.classList.toggle("menu-open", open);
         document.body.style.overflow = open ? "hidden" : "";
+        overlay.classList.toggle("on", open);
       });
+      overlay.addEventListener("click", closeMenu);
       head.querySelectorAll(".nav a").forEach(function (a) {
         a.addEventListener("click", closeMenu);
       });
@@ -232,6 +239,8 @@
     var lb = document.getElementById("lightbox");
     if (!lb) return;
     document.addEventListener("click", function (e) {
+      // 管理编辑态下禁用灯箱：避免点图改字时误弹层并锁住页面滚动；浏览模式（移除 tt-admin）自动恢复
+      if (document.body.classList.contains("tt-admin")) return;
       var item = e.target.closest(".gal-item");
       if (item) {
         if (item.classList.contains("gal-item--video")) return;
