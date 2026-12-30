@@ -218,10 +218,32 @@
     var langCurrent = document.getElementById("langCurrent");
     var langMenu = document.getElementById("langMenu");
     if (langSelect && langCurrent && langMenu) {
+      /* 浮层挂到 body：脱离 .site-head 的 backdrop-filter 层叠上下文，
+         避免被正文大图/合成层压住（与移动抽屉关闭按钮同一处理思路） */
+      if (langMenu.parentElement !== document.body) document.body.appendChild(langMenu);
+
+      function positionLangMenu() {
+        var r = langCurrent.getBoundingClientRect();
+        var mw = langMenu.offsetWidth || 196;
+        var mh = langMenu.offsetHeight || 292;
+        var vw = window.innerWidth, vh = window.innerHeight, gap = 8;
+        var isRtl = document.documentElement.dir === "rtl";
+        var left = isRtl ? (r.right - mw) : r.left;
+        left = Math.max(8, Math.min(left, vw - mw - 8));
+        var top = r.bottom + gap;
+        if (top + mh > vh - 8 && r.top - gap - mh > 8) top = r.top - gap - mh;
+        langMenu.style.left = left + "px";
+        langMenu.style.top = top + "px";
+      }
+
       function setLangMenu(open) {
         langMenu.hidden = !open;
         langCurrent.setAttribute("aria-expanded", open ? "true" : "false");
         langSelect.classList.toggle("open", open);
+        if (open) {
+          positionLangMenu();
+          requestAnimationFrame(positionLangMenu);
+        }
       }
       langCurrent.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -235,7 +257,7 @@
         });
       });
       document.addEventListener("click", function (e) {
-        if (!langSelect.contains(e.target)) setLangMenu(false);
+        if (!langSelect.contains(e.target) && !langMenu.contains(e.target)) setLangMenu(false);
       });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !langMenu.hidden) {
@@ -243,6 +265,9 @@
           langCurrent.focus();
         }
       });
+      /* 滚动/缩放时关闭，避免 fixed 浮层与触发按钮错位（capture 覆盖内部滚动容器） */
+      window.addEventListener("resize", function () { setLangMenu(false); });
+      window.addEventListener("scroll", function () { if (!langMenu.hidden) setLangMenu(false); }, true);
       /* 初始化时按当前语言回显下拉（兼容脚本加载顺序） */
       applyLang(current);
     }
