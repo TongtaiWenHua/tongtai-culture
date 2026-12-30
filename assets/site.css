@@ -697,9 +697,12 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   /* 抽屉打开时，body 级关闭按钮固定到视口右上，脱离顶栏滤镜层叠，可点击收起；圆底保证浅色抽屉上十字清晰可见 */
   body.menu-open .menu-close{display:block;position:fixed;top:16px;right:18px;z-index:120;width:38px;height:38px;padding:0;border:1px solid var(--line-2);border-radius:50%;background:rgba(250,247,241,.92);cursor:pointer}
   body.menu-open .menu-close span,body.menu-open .menu-close span::before,body.menu-open .menu-close span::after{background:var(--ink)}
-  /* 抽屉遮罩：盖住抽屉外区域，点击关闭；z-index 低于抽屉(.nav=70)与关闭钮(120) */
+  /* 抽屉遮罩：盖住抽屉外的正文区域，点击关闭。
+     注意 .site-head 为 sticky+z-index:60 且 backdrop-filter 会形成层叠上下文，
+     抽屉 .nav 的 z-index:70 只在 head 内部生效；遮罩必须低于 head 的 60，
+     否则同层级且 DOM 靠后的遮罩会整体盖住抽屉，拦截导航点击（表现为“菜单里点不动”）。 */
   .menu-overlay{display:none}
-  body.menu-open .menu-overlay{display:block;position:fixed;inset:0;z-index:60;background:rgba(28,22,14,.42);-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px)}
+  body.menu-open .menu-overlay{display:block;position:fixed;inset:0;z-index:50;background:rgba(28,22,14,.42);-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px)}
   .nav{overflow-y:auto;-webkit-overflow-scrolling:touch}
 }
 
@@ -880,5 +883,6 @@ body:not(.page-index) .gal-item:hover img{transform:scale(1.02)}
 /* 链接内文字：单击跳转、双击改字；manipulation 避免手机双击缩放干扰双击编辑判定 */
 .tt-admin [data-i18n].tt-linktext{cursor:pointer;touch-action:manipulation}
 .tt-admin [data-i18n].tt-linktext:hover{background:rgba(107,79,42,.08)}
+.tt-admin [data-i18n].tt-linktext:active{background:rgba(107,79,42,.18)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:1400;background:rgba(30,30,30,.9);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
