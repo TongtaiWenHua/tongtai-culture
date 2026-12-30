@@ -1,7 +1,7 @@
 /* 通泰文化 · 站点内容配置（可直接编辑，保存后刷新页面即生效） */
 window.SITE_I18N = {
   "zh-Hans": {
-    "meta.title": "通泰文化 · 三十年家学与东方智慧",
+    "meta.title": "通泰文化·东方智慧与文化传承",
     "meta.desc": "通泰文化自闽南一脉家学起手，研习推演、择时与空间布局三十余年，面向海内外提供推演、择时、空间、命名与讲习服务。",
     "nav.home": "首页",
     "nav.heritage": "底蕴传承",
@@ -10,8 +10,8 @@ window.SITE_I18N = {
     "nav.services": "服务项目",
     "nav.contact": "联系我们",
     "nav.lang": "语言",
-    "hero.eyebrow": "多年研习 · 文化传承",
-    "hero.mast": "闽南家学 · 择时 · 空间布局",
+    "hero.eyebrow": "东方文化·择时·布局·择事·看问",
+    "hero.mast": "东方文化·择时·布局·择事·看问",
     "hero.k1": "择时",
     "hero.k1v": "何时出手",
     "hero.k2": "方位",
@@ -202,7 +202,7 @@ window.SITE_I18N = {
     "nav.next": "下一页"
   },
   "zh-Hant": {
-    "meta.title": "通泰文化 · 三十年家學與東方智慧",
+    "meta.title": "通泰文化·東方智慧與文化傳承",
     "meta.desc": "通泰文化自閩南一脈家學起手，研習推演、擇時與空間佈局三十餘年，面向海內外提供推演、擇時、空間、命名與講習服務。",
     "nav.home": "首頁",
     "nav.heritage": "底蘊傳承",
@@ -211,8 +211,8 @@ window.SITE_I18N = {
     "nav.services": "服務項目",
     "nav.contact": "聯繫我們",
     "nav.lang": "語言",
-    "hero.eyebrow": "多年研習 · 文化傳承",
-    "hero.mast": "閩南家學 · 擇時 · 空間佈局",
+    "hero.eyebrow": "東方文化·擇時·佈局·擇事·看問",
+    "hero.mast": "東方文化·擇時·佈局·擇事·看問",
     "hero.k1": "擇時",
     "hero.k1v": "何時出手",
     "hero.k2": "方位",
@@ -403,7 +403,7 @@ window.SITE_I18N = {
     "nav.next": "下一頁"
   },
   "en": {
-    "meta.title": "Tongtai Culture · Thirty Years of Family Study",
+    "meta.title": "Tongtai Culture · Eastern Wisdom and Cultural Heritage",
     "meta.desc": "Starting from generations of family study in southern Fujian, Tongtai Culture has practised and taught an old method of time and place for over thirty years, serving clients across Asia and beyond.",
     "nav.home": "Home",
     "nav.heritage": "Heritage",
@@ -412,8 +412,8 @@ window.SITE_I18N = {
     "nav.services": "Services",
     "nav.contact": "Contact",
     "nav.lang": "Language",
-    "hero.eyebrow": "Years of study · Cultural transmission",
-    "hero.mast": "Fujian lineage · Timing · Spatial layout",
+    "hero.eyebrow": "Eastern Culture · Timing · Layout · Date Selection · Readings & Consultation",
+    "hero.mast": "Eastern Culture · Timing · Layout · Date Selection · Readings & Consultation",
     "hero.k1": "Timing",
     "hero.k1v": "When to move",
     "hero.k2": "Place",
@@ -604,7 +604,7 @@ window.SITE_I18N = {
     "nav.next": "Next"
   },
   "ar": {
-    "meta.title": "تونغتاي للثقافة · ثلاثون عامًا من الدراسة العائلية",
+    "meta.title": "ثقافة تونغتاي · الحكمة الشرقية والتراث الثقافي",
     "meta.desc": "بدءًا من إرث عائلي في جنوب فوجيان، تمارس تونغتاي للثقافة منهجًا قديمًا للزمن والمكان وتعلّمه منذ أكثر من ثلاثين عامًا، وتخدم عملاء في آسيا وخارجها.",
     "nav.home": "الرئيسية",
     "nav.heritage": "الإرث",
@@ -613,8 +613,8 @@ window.SITE_I18N = {
     "nav.services": "الخدمات",
     "nav.contact": "اتصل بنا",
     "nav.lang": "اللغة",
-    "hero.eyebrow": "سنوات من الدراسة · نقل الثقافة",
-    "hero.mast": "تراث فوجيان · التوقيت · التخطيط المكاني",
+    "hero.eyebrow": "الثقافة الشرقية · التوقيت · التخطيط المكاني · اختيار المواعيد · القراءة والاستشارة",
+    "hero.mast": "الثقافة الشرقية · التوقيت · التخطيط المكاني · اختيار المواعيد · القراءة والاستشارة",
     "hero.k1": "التوقيت",
     "hero.k1v": "متى تتحرك",
     "hero.k2": "المكان",
@@ -805,7 +805,7 @@ window.SITE_I18N = {
     "nav.next": "التالي"
   },
   "vi": {
-    "meta.title": "Tongtai Culture · Ba mươi năm gia học và trí tuệ phương Đông",
+    "meta.title": "Tongtai Culture · Trí tuệ Phương Đông và Kế thừa Văn hóa",
     "meta.desc": "Tongtai Culture khởi nguồn từ gia học một dòng ở Nam Phúc Kiến, đã hơn ba mươi năm nghiên cứu luận giải, chọn thời điểm và bố cục không gian, cung cấp dịch vụ luận giải, chọn giờ, bố cục không gian, đặt tên và giảng tập trong nước lẫn quốc tế.",
     "nav.home": "Trang chủ",
     "nav.heritage": "Di sản truyền thừa",
@@ -814,8 +814,8 @@ window.SITE_I18N = {
     "nav.services": "Dịch vụ",
     "nav.contact": "Liên hệ",
     "nav.lang": "Ngôn ngữ",
-    "hero.eyebrow": "Nhiều năm nghiên cứu · Kế thừa văn hóa",
-    "hero.mast": "Gia học Nam Phúc Kiến · Chọn giờ · Bố cục không gian",
+    "hero.eyebrow": "Văn hóa Phương Đông · Chọn giờ · Bố cục không gian · Chọn ngày cho việc · Luận giải & Tư vấn",
+    "hero.mast": "Văn hóa Phương Đông · Chọn giờ · Bố cục không gian · Chọn ngày cho việc · Luận giải & Tư vấn",
     "hero.k1": "Chọn giờ",
     "hero.k1v": "Khi nào ra tay",
     "hero.k2": "Phương vị",
@@ -1006,7 +1006,7 @@ window.SITE_I18N = {
     "nav.next": "Trang sau"
   },
   "ru": {
-    "meta.title": "Tongtai Culture · Тридцать лет семейного учения и восточной мудрости",
+    "meta.title": "Tongtai Culture · Восточная мудрость и культурное наследие",
     "meta.desc": "Tongtai Culture берёт начало в семейной линии южного Фуцзяня; более тридцати лет мы изучаем расклады, выбор времени и планировку пространства, предлагая услуги по гаданию, выбору времени, пространственной композиции, именованию и обучению в Китае и за рубежом.",
     "nav.home": "Главная",
     "nav.heritage": "Наследие",
@@ -1015,8 +1015,8 @@ window.SITE_I18N = {
     "nav.services": "Услуги",
     "nav.contact": "Контакты",
     "nav.lang": "Язык",
-    "hero.eyebrow": "Многолетние исследования · Передача культуры",
-    "hero.mast": "Семейная школа южного Фуцзяня · Выбор времени · Планировка",
+    "hero.eyebrow": "Восточная культура · Выбор времени · Планировка · Выбор дат для дел · Гадание и консультации",
+    "hero.mast": "Восточная культура · Выбор времени · Планировка · Выбор дат для дел · Гадание и консультации",
     "hero.k1": "Время",
     "hero.k1v": "Когда действовать",
     "hero.k2": "Направление",
@@ -1207,7 +1207,7 @@ window.SITE_I18N = {
     "nav.next": "Следующая"
   },
   "de": {
-    "meta.title": "Tongtai Culture · Dreißig Jahre Familienlehre und östliche Weisheit",
+    "meta.title": "Tongtai Culture · Östliche Weisheit und kulturelles Erbe",
     "meta.desc": "Tongtai Culture geht auf eine Familienlinie in Süd-Fujian zurück. Seit über dreißig Jahren erforschen wir Diagrammdeutung, Zeitwahl und Raumgestaltung und bieten Dienstleistungen in den Bereichen Deutung, Zeitwahl, Raumplanung, Namensgebung und Lehre im In- und Ausland an.",
     "nav.home": "Startseite",
     "nav.heritage": "Erbe & Tradition",
@@ -1216,8 +1216,8 @@ window.SITE_I18N = {
     "nav.services": "Leistungen",
     "nav.contact": "Kontakt",
     "nav.lang": "Sprache",
-    "hero.eyebrow": "Viele Jahre Forschung · Kulturelle Weitergabe",
-    "hero.mast": "Familienlehre Süd-Fujian · Zeitwahl · Raumgestaltung",
+    "hero.eyebrow": "Östliche Kultur · Zeitwahl · Raumgestaltung · Terminwahl für Anliegen · Deutung & Beratung",
+    "hero.mast": "Östliche Kultur · Zeitwahl · Raumgestaltung · Terminwahl für Anliegen · Deutung & Beratung",
     "hero.k1": "Zeitwahl",
     "hero.k1v": "Wann handeln",
     "hero.k2": "Richtung",
@@ -1408,7 +1408,7 @@ window.SITE_I18N = {
     "nav.next": "Weiter"
   },
   "fr": {
-    "meta.title": "Tongtai Culture · Trente ans d'enseignement familial et de sagesse orientale",
+    "meta.title": "Tongtai Culture · Sagesse orientale et héritage culturel",
     "meta.desc": "Tongtai Culture tire son origine d'une lignée familiale du sud du Fujian. Depuis plus de trente ans, nous étudions l'interprétation des cartes, le choix des moments et l'aménagement de l'espace, et proposons des services de lecture, de choix du temps, d'aménagement spatial, de nommage et de formation en Chine comme à l'étranger.",
     "nav.home": "Accueil",
     "nav.heritage": "Héritage",
@@ -1417,8 +1417,8 @@ window.SITE_I18N = {
     "nav.services": "Services",
     "nav.contact": "Contact",
     "nav.lang": "Langue",
-    "hero.eyebrow": "De nombreuses années d'étude · Transmission culturelle",
-    "hero.mast": "Enseignement familial du Fujian · Choix du temps · Aménagement",
+    "hero.eyebrow": "Culture orientale · Choix du temps · Aménagement · Choix des dates · Lecture & consultation",
+    "hero.mast": "Culture orientale · Choix du temps · Aménagement · Choix des dates · Lecture & consultation",
     "hero.k1": "Moment",
     "hero.k1v": "Quand agir",
     "hero.k2": "Direction",
