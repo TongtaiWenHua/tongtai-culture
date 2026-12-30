@@ -2,7 +2,7 @@
 window.SITE_I18N = {
   "zh-Hans": {
     "meta.title": "通泰文化·东方智慧与文化传承",
-    "meta.desc": "通泰文化自闽南一脉家学起手，研习推演、择时与空间布局三十余年，面向海内外提供推演、择时、空间、命名与讲习服务。",
+    "meta.desc": "通泰文化自无极风水门起手，长年研习奇门遁甲，面向海内外提供推演、空间、起名改名、择日、法事、秘方、随身锦囊、五行香道、音疗，与专项布局等服务。",
     "nav.home": "首页",
     "nav.heritage": "底蕴传承",
     "nav.gallery": "服务风采",
@@ -203,7 +203,7 @@ window.SITE_I18N = {
   },
   "zh-Hant": {
     "meta.title": "通泰文化·東方智慧與文化傳承",
-    "meta.desc": "通泰文化自閩南一脈家學起手，研習推演、擇時與空間佈局三十餘年，面向海內外提供推演、擇時、空間、命名與講習服務。",
+    "meta.desc": "通泰文化自無極風水門起手，長年研習奇門遁甲，面向海內外提供推演、空間、起名改名、擇日、法事、秘方、隨身錦囊、五行香道、音療，與專項布局等服務。",
     "nav.home": "首頁",
     "nav.heritage": "底蘊傳承",
     "nav.gallery": "服務風采",
@@ -404,7 +404,7 @@ window.SITE_I18N = {
   },
   "en": {
     "meta.title": "Tongtai Culture · Eastern Wisdom and Cultural Heritage",
-    "meta.desc": "Starting from generations of family study in southern Fujian, Tongtai Culture has practised and taught an old method of time and place for over thirty years, serving clients across Asia and beyond.",
+    "meta.desc": "Tongtai Culture traces its origins to the Wuji Feng Shui school and has long studied Qimen Dunjia. For clients at home and overseas, we offer readings, spatial layout, naming and renaming, auspicious-date selection, ritual ceremonies, secret formulas, portable talisman pouches, Five-Element incense ceremony, sound healing, and specialized Feng Shui layouts.",
     "nav.home": "Home",
     "nav.heritage": "Heritage",
     "nav.gallery": "Showcase",
@@ -605,7 +605,7 @@ window.SITE_I18N = {
   },
   "ar": {
     "meta.title": "ثقافة تونغتاي · الحكمة الشرقية والتراث الثقافي",
-    "meta.desc": "بدءًا من إرث عائلي في جنوب فوجيان، تمارس تونغتاي للثقافة منهجًا قديمًا للزمن والمكان وتعلّمه منذ أكثر من ثلاثين عامًا، وتخدم عملاء في آسيا وخارجها.",
+    "meta.desc": "انطلقت ثقافة تونغتاي من مدرسة وو جي لفنغ شوي، وكرّست سنوات طويلة لدراسة تشيمن دونغ جيا. وتقدّم للعملاء في الداخل والخارج خدمات تشمل القراءات والتفسير، وترتيب المساحات، والتسمية وتغيير الأسماء، واختيار الأيام الميمونة، والطقوس والشعائر، والوصفات السرية، وأكياس التعويذات المحمولة، وطقوس البخور وفق العناصر الخمسة، والعلاج بالصوت، والتخطيطات المتخصصة لفنغ شوي وغيرها.",
     "nav.home": "الرئيسية",
     "nav.heritage": "الإرث",
     "nav.gallery": "المعرض",
@@ -806,7 +806,7 @@ window.SITE_I18N = {
   },
   "vi": {
     "meta.title": "Tongtai Culture · Trí tuệ Phương Đông và Kế thừa Văn hóa",
-    "meta.desc": "Tongtai Culture khởi nguồn từ gia học một dòng ở Nam Phúc Kiến, đã hơn ba mươi năm nghiên cứu luận giải, chọn thời điểm và bố cục không gian, cung cấp dịch vụ luận giải, chọn giờ, bố cục không gian, đặt tên và giảng tập trong nước lẫn quốc tế.",
+    "meta.desc": "Tongtai Culture khởi nguồn từ môn phái Phong Thủy Vô Cực và đã nhiều năm nghiên cứu Kỳ Môn Độn Giáp. Phục vụ khách hàng trong nước và quốc tế, chúng tôi cung cấp các dịch vụ: luận giải, bố cục không gian, đặt tên và đổi tên, chọn ngày lành, nghi lễ pháp sự, bí phương, túi gấm may mắn mang theo, hương đạo Ngũ Hành, liệu pháp âm thanh, cùng các hạng mục bố cục phong thủy chuyên biệt.",
     "nav.home": "Trang chủ",
     "nav.heritage": "Di sản truyền thừa",
     "nav.gallery": "Hình ảnh & dịch vụ",
@@ -1007,7 +1007,7 @@ window.SITE_I18N = {
   },
   "ru": {
     "meta.title": "Tongtai Culture · Восточная мудрость и культурное наследие",
-    "meta.desc": "Tongtai Culture берёт начало в семейной линии южного Фуцзяня; более тридцати лет мы изучаем расклады, выбор времени и планировку пространства, предлагая услуги по гаданию, выбору времени, пространственной композиции, именованию и обучению в Китае и за рубежом.",
+    "meta.desc": "Tongtai Culture берёт начало в школе фэншуя Уцзи и многие годы изучает цимэнь дуньцзя. Для клиентов в Китае и за рубежом мы предлагаем расклады и толкования, планировку пространства, именование и переименование, выбор благоприятных дат, ритуалы и церемонии, секретные формулы, переносные мешочки-обереги, искусство благовоний Пяти Элементов, звукотерапию и специализированные фэншуй-планировки.",
     "nav.home": "Главная",
     "nav.heritage": "Наследие",
     "nav.gallery": "Галерея",
@@ -1208,7 +1208,7 @@ window.SITE_I18N = {
   },
   "de": {
     "meta.title": "Tongtai Culture · Östliche Weisheit und kulturelles Erbe",
-    "meta.desc": "Tongtai Culture geht auf eine Familienlinie in Süd-Fujian zurück. Seit über dreißig Jahren erforschen wir Diagrammdeutung, Zeitwahl und Raumgestaltung und bieten Dienstleistungen in den Bereichen Deutung, Zeitwahl, Raumplanung, Namensgebung und Lehre im In- und Ausland an.",
+    "meta.desc": "Tongtai Culture geht auf die Wuji-Feng-Shui-Schule zurück und erforscht seit vielen Jahren Qimen Dunjia. Für Kunden im In- und Ausland bieten wir Deutungen, Raumgestaltung, Namensgebung und Umbenennung, die Auswahl günstiger Daten, Rituale und Zeremonien, Geheimrezepturen, tragbare Talisman-Beutel, die Räucherzeremonie der Fünf Elemente, Klangtherapie sowie spezialisierte Feng-Shui-Gestaltungen.",
     "nav.home": "Startseite",
     "nav.heritage": "Erbe & Tradition",
     "nav.gallery": "Einblicke",
@@ -1409,7 +1409,7 @@ window.SITE_I18N = {
   },
   "fr": {
     "meta.title": "Tongtai Culture · Sagesse orientale et héritage culturel",
-    "meta.desc": "Tongtai Culture tire son origine d'une lignée familiale du sud du Fujian. Depuis plus de trente ans, nous étudions l'interprétation des cartes, le choix des moments et l'aménagement de l'espace, et proposons des services de lecture, de choix du temps, d'aménagement spatial, de nommage et de formation en Chine comme à l'étranger.",
+    "meta.desc": "Tongtai Culture tire son origine de l'école de feng shui Wuji et étudie depuis de nombreuses années le Qimen Dunjia. Pour des clients en Chine et à l'étranger, nous proposons des lectures et interprétations, l'aménagement de l'espace, le nommage et le renommage, le choix des dates propices, des rituels et cérémonies, des formules secrètes, des sachets-talismans portables, la cérémonie de l'encens des Cinq Éléments, la sonothérapie ainsi que des aménagements feng shui spécialisés.",
     "nav.home": "Accueil",
     "nav.heritage": "Héritage",
     "nav.gallery": "Galerie",
