@@ -65,6 +65,10 @@
     if (dict["meta.title"]) document.title = dict["meta.title"];
     var md = document.querySelector('meta[name="description"]');
     if (md && dict["meta.desc"]) md.setAttribute("content", dict["meta.desc"]);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt && dict["meta.title"]) ogt.setAttribute("content", dict["meta.title"]);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd && dict["meta.desc"]) ogd.setAttribute("content", dict["meta.desc"]);
 
     var currentName = document.getElementById("langCurrentName");
     if (currentName) currentName.textContent = LANG_NAMES[lang] || lang;
