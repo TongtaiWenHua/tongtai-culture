@@ -12,6 +12,21 @@
     vi: "Tiếng Việt", ru: "Русский", de: "Deutsch", fr: "Français"
   };
   var LANG_ATTR = { "zh-Hans": "zh-CN", "zh-Hant": "zh-TW" };
+  var OG_LOCALE = {
+    "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", en: "en_US", ar: "ar_SA",
+    vi: "vi_VN", ru: "ru_RU", de: "de_DE", fr: "fr_FR"
+  };
+  /* LINE / 微信等无网页直达链接的渠道：点击复制账号，引导到对应 App 内搜索添加 */
+  var COPY_MSG = {
+    "zh-Hans": "账号已复制，请打开对应 App 搜索添加",
+    "zh-Hant": "帳號已複製，請開啟對應 App 搜尋新增",
+    en: "Account copied. Please search and add it in the app.",
+    ar: "تم نسخ الحساب. يرجى البحث عنه وإضافته داخل التطبيق.",
+    vi: "Đã sao chép tài khoản. Vui lòng tìm và thêm trong ứng dụng.",
+    ru: "Аккаунт скопирован. Найдите и добавьте его в приложении.",
+    de: "Konto kopiert. Bitte in der App suchen und hinzufügen.",
+    fr: "Compte copié. Recherchez-le et ajoutez-le dans l'application."
+  };
   var FALLBACK = I18N["zh-Hans"] || {};
 
   /* ---------- 语言 ---------- */
@@ -69,6 +84,12 @@
     if (ogt && dict["meta.title"]) ogt.setAttribute("content", dict["meta.title"]);
     var ogd = document.querySelector('meta[property="og:description"]');
     if (ogd && dict["meta.desc"]) ogd.setAttribute("content", dict["meta.desc"]);
+    var ogl = document.querySelector('meta[property="og:locale"]');
+    if (ogl) ogl.setAttribute("content", OG_LOCALE[lang] || "zh_CN");
+    var twt = document.querySelector('meta[name="twitter:title"]');
+    if (twt && dict["meta.title"]) twt.setAttribute("content", dict["meta.title"]);
+    var twd = document.querySelector('meta[name="twitter:description"]');
+    if (twd && dict["meta.desc"]) twd.setAttribute("content", dict["meta.desc"]);
 
     var currentName = document.getElementById("langCurrentName");
     if (currentName) currentName.textContent = LANG_NAMES[lang] || lang;
@@ -170,11 +191,22 @@
       if (url) {
         el.setAttribute("href", url);
         el.removeAttribute("aria-disabled");
+        el.removeAttribute("data-copy");
         var s = el.querySelector(".soon");
         if (s) s.remove();
       } else {
-        el.setAttribute("href", "#");
-        el.setAttribute("aria-disabled", "true");
+        var handleEl = el.querySelector(".handle");
+        var handle = handleEl ? handleEl.textContent.trim() : "";
+        if (handle) {
+          // 无网页直达（LINE / 微信）：卡片已展示账号或号码，点击复制后到对应 App 搜索
+          var copyText = /^\+[\d\s-]+$/.test(handle) ? handle.replace(/[\s-]/g, "") : handle;
+          el.setAttribute("href", "#");
+          el.removeAttribute("aria-disabled");
+          el.setAttribute("data-copy", copyText);
+        } else {
+          el.setAttribute("href", "#");
+          el.setAttribute("aria-disabled", "true");
+        }
       }
     });
   }
@@ -340,8 +372,38 @@
   }
   window.ttToast = toast;
 
+  function copyText(text) {
+    var msg = COPY_MSG[current] || COPY_MSG["zh-Hans"];
+    function done() { toast(msg); }
+    function legacy() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) done(); else toast(text);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(legacy);
+    } else {
+      legacy();
+    }
+  }
+
   function initPlaceholders() {
     document.addEventListener("click", function (e) {
+      var cp = e.target.closest("[data-copy]");
+      if (cp) {
+        e.preventDefault();
+        copyText(cp.getAttribute("data-copy"));
+        return;
+      }
       var soon = e.target.closest('[aria-disabled="true"]');
       if (soon) {
         e.preventDefault();
