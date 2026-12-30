@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tongtaiwenhua.github.io/tongtai-culture/sitemap.xml
