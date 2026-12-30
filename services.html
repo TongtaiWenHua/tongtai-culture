@@ -12,7 +12,7 @@
 <meta property="og:title" content="通泰文化 · 三十年家学与东方智慧">
 <meta property="og:description" content="观天之道，执天之行。三十年家学的研究、传习与咨询。">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=20261230b">
+<link rel="stylesheet" href="assets/site.css?v=20261230c">
 
 </head>
 <body class="page-services" data-tone="2">
@@ -27,11 +27,21 @@
     <a href="gallery.html" data-i18n="nav.gallery">服务风采</a>
     <a href="contact.html" data-i18n="nav.contact">联系我们</a>
   </nav>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="zh-Hans" aria-pressed="true">简</button>
-    <button type="button" data-lang="zh-Hant" aria-pressed="false">繁</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+  <div class="lang-select" id="langSelect">
+    <button type="button" class="lang-current" id="langCurrent" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu">
+      <span class="lang-current-name" id="langCurrentName">简体中文</span>
+      <svg class="lang-caret" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden>
+      <button type="button" role="option" data-lang="zh-Hans" aria-selected="true"><span class="lm-name">简体中文</span><span class="lm-code">ZH</span></button>
+      <button type="button" role="option" data-lang="zh-Hant" aria-selected="false"><span class="lm-name">繁體中文</span><span class="lm-code">ZH</span></button>
+      <button type="button" role="option" data-lang="en" aria-selected="false"><span class="lm-name">English</span><span class="lm-code">EN</span></button>
+      <button type="button" role="option" data-lang="ar" aria-selected="false"><span class="lm-name">العربية</span><span class="lm-code">AR</span></button>
+      <button type="button" role="option" data-lang="vi" aria-selected="false"><span class="lm-name">Tiếng Việt</span><span class="lm-code">VI</span></button>
+      <button type="button" role="option" data-lang="ru" aria-selected="false"><span class="lm-name">Русский</span><span class="lm-code">RU</span></button>
+      <button type="button" role="option" data-lang="de" aria-selected="false"><span class="lm-name">Deutsch</span><span class="lm-code">DE</span></button>
+      <button type="button" role="option" data-lang="fr" aria-selected="false"><span class="lm-name">Français</span><span class="lm-code">FR</span></button>
+    </div>
   </div>
   <button class="nav-toggle" type="button" aria-label="Menu"><span></span></button>
 </header>
@@ -114,8 +124,8 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button type="button" aria-label="Close">×</button><img alt=""></div>
 <button class="menu-close" type="button" aria-label="关闭菜单"><span></span></button>
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/content.js?v=20261230b" defer></script>
-<script src="assets/site.js?v=20261230b" defer></script>
-<script src="assets/site-admin.js?v=20261230b" defer></script>
+<script src="assets/content.js?v=20261230c" defer></script>
+<script src="assets/site.js?v=20261230c" defer></script>
+<script src="assets/site-admin.js?v=20261230c" defer></script>
 </body>
 </html>
