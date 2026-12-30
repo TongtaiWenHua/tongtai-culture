@@ -6,7 +6,12 @@
   var MEDIA = window.SITE_MEDIA || {};
   /* 后端下发的文案覆盖字典（管理员编辑后保存，四语 key→文案） */
   window.TT_COPY = window.TT_COPY || {};
-  var LANGS = ["zh-Hans", "zh-Hant", "en", "ar"];
+  var LANGS = ["zh-Hans", "zh-Hant", "en", "ar", "vi", "ru", "de", "fr"];
+  var LANG_NAMES = {
+    "zh-Hans": "简体中文", "zh-Hant": "繁體中文", en: "English", ar: "العربية",
+    vi: "Tiếng Việt", ru: "Русский", de: "Deutsch", fr: "Français"
+  };
+  var LANG_ATTR = { "zh-Hans": "zh-CN", "zh-Hant": "zh-TW" };
   var FALLBACK = I18N["zh-Hans"] || {};
 
   /* ---------- 语言 ---------- */
@@ -17,6 +22,10 @@
     if (saved && LANGS.indexOf(saved) > -1) return saved;
     var nav = (navigator.language || "zh-CN").toLowerCase();
     if (nav.indexOf("ar") === 0) return "ar";
+    if (nav.indexOf("vi") === 0) return "vi";
+    if (nav.indexOf("ru") === 0) return "ru";
+    if (nav.indexOf("de") === 0) return "de";
+    if (nav.indexOf("fr") === 0) return "fr";
     if (nav.indexOf("zh") === 0) {
       return /(tw|hk|mo|hant)/.test(nav) ? "zh-Hant" : "zh-Hans";
     }
@@ -35,7 +44,7 @@
     localStorage.setItem("tt_lang", lang);
     var dict = I18N[lang] || FALLBACK;
     var copy = (window.TT_COPY && window.TT_COPY[lang]) || {};
-    document.documentElement.lang = lang;
+    document.documentElement.lang = LANG_ATTR[lang] || lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     var activeEl = document.activeElement;
@@ -57,8 +66,12 @@
     var md = document.querySelector('meta[name="description"]');
     if (md && dict["meta.desc"]) md.setAttribute("content", dict["meta.desc"]);
 
-    document.querySelectorAll(".lang button").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    var currentName = document.getElementById("langCurrentName");
+    if (currentName) currentName.textContent = LANG_NAMES[lang] || lang;
+    document.querySelectorAll("#langMenu [data-lang]").forEach(function (b) {
+      var on = b.getAttribute("data-lang") === lang;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.classList.toggle("on", on);
     });
     document.body.classList.toggle("is-rtl", lang === "ar");
   }
@@ -201,11 +214,38 @@
       });
     }
 
-    head.querySelectorAll(".lang button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        applyLang(b.getAttribute("data-lang"));
+    var langSelect = document.getElementById("langSelect");
+    var langCurrent = document.getElementById("langCurrent");
+    var langMenu = document.getElementById("langMenu");
+    if (langSelect && langCurrent && langMenu) {
+      function setLangMenu(open) {
+        langMenu.hidden = !open;
+        langCurrent.setAttribute("aria-expanded", open ? "true" : "false");
+        langSelect.classList.toggle("open", open);
+      }
+      langCurrent.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setLangMenu(langMenu.hidden);
       });
-    });
+      langMenu.querySelectorAll("[data-lang]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          applyLang(b.getAttribute("data-lang"));
+          setLangMenu(false);
+          langCurrent.focus();
+        });
+      });
+      document.addEventListener("click", function (e) {
+        if (!langSelect.contains(e.target)) setLangMenu(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !langMenu.hidden) {
+          setLangMenu(false);
+          langCurrent.focus();
+        }
+      });
+      /* 初始化时按当前语言回显下拉（兼容脚本加载顺序） */
+      applyLang(current);
+    }
   }
 
   /* ---------- 入场动画 ---------- */
