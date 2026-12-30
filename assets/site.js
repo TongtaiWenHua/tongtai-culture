@@ -64,7 +64,7 @@
     });
     if (dict["meta.title"]) document.title = dict["meta.title"];
     var md = document.querySelector('meta[name="description"]');
-    if (md && dict["meta.desc"]) md.setAttribute("content", dict["meta.desc"]);
+    if (md && (dict["meta.descShort"] || dict["meta.desc"])) md.setAttribute("content", dict["meta.descShort"] || dict["meta.desc"]);
     var ogt = document.querySelector('meta[property="og:title"]');
     if (ogt && dict["meta.title"]) ogt.setAttribute("content", dict["meta.title"]);
     var ogd = document.querySelector('meta[property="og:description"]');
