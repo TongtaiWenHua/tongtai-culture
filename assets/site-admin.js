@@ -444,6 +444,38 @@
     }, true);
   }
 
+  // 中文编辑态标点兜底：部分输入法处于“中文输入 + 英文标点”时，按反斜杠键会直接
+  // 上屏 “\” 而不是顿号“、”。中文文案几乎不用反斜杠，故在可编辑区域内把该物理键
+  // 统一转为“、”，避免标点模式漂移导致顿号打不出来（仅中文语言、非组词、非修饰键）。
+  function bindPunctuationFallback() {
+    document.addEventListener("keydown", function (e) {
+      if (browseMode || e.isComposing || e.keyCode === 229) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target;
+      if (!t || !t.closest || !t.closest('[contenteditable="true"]')) return;
+      var lang = window.ttGetLang ? window.ttGetLang() : "zh-Hans";
+      if (lang !== "zh-Hans" && lang !== "zh-Hant") return;
+      if (e.code !== "Backslash" && e.key !== "\\") return;
+      e.preventDefault();
+      var inserted = false;
+      try { inserted = document.execCommand("insertText", false, "、"); } catch (_) { inserted = false; }
+      if (!inserted) {
+        var sel = window.getSelection();
+        if (sel && sel.rangeCount) {
+          var range = sel.getRangeAt(0);
+          range.deleteContents();
+          var node = document.createTextNode("、");
+          range.insertNode(node);
+          range.setStartAfter(node);
+          range.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(range);
+          t.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }
+    }, true);
+  }
+
   function collectCopy() {
     var { lang, dict } = currentDict();
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -543,6 +575,9 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && shell && !shell.mask.hidden) closeMask();
     });
+
+    /* 中文编辑态顿号兜底（\ 键 → 、），与登录态无关，内部自行判断是否可编辑 */
+    bindPunctuationFallback();
 
     /* 离开页面（点链接跳转/关闭标签）前把待保存内容立即发出 */
     window.addEventListener("pagehide", function () { if (admin) flushSave(); });
