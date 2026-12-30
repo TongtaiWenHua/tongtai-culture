@@ -420,6 +420,8 @@ html[lang="zh-Hans"] .hero-title .ht-col:last-child,html[lang="zh-Hant"] .hero-t
 }
 .cta-band h3{font-size:clamp(21px,2.5vw,30px)}
 .cta-band p{margin-block-start:10px;font-size:13.5px;color:var(--dim);max-width:34em}
+.cta-actions{display:flex;flex-wrap:wrap;gap:16px 26px;justify-content:center;align-items:center}
+.cta-fallback{font-size:12.5px;line-height:1.8;color:var(--dim-2);max-width:42em;margin-block-start:-4px}
 
 .note-line{
   margin-block-start:clamp(22px,3vw,32px);padding-block-start:14px;border-block-start:1px solid var(--line-2);
@@ -911,3 +913,4 @@ body:not(.page-index) .gal-item:hover img{transform:scale(1.02)}
 .tt-admin [data-i18n].tt-linktext:active{background:rgba(107,79,42,.18)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:1400;background:rgba(30,30,30,.9);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.toast{max-width:min(88vw,440px);white-space:normal;word-break:break-word;text-align:center;line-height:1.6}
