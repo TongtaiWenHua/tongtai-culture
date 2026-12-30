@@ -372,27 +372,44 @@
   }
   window.ttToast = toast;
 
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
   function copyText(text) {
     var msg = COPY_MSG[current] || COPY_MSG["zh-Hans"];
-    function done() { toast(msg); }
-    function legacy() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.top = "-9999px";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-      document.body.removeChild(ta);
-      if (ok) done(); else toast(text);
-    }
+    /* 1) 同步兼容路径：在点击手势内执行，覆盖微信/iOS/旧 WebView，且不弹剪贴板授权 */
+    if (legacyCopy(text)) { toast(msg); return; }
+    /* 2) 现代异步 API：加超时竞速，避免权限弹窗 pending 时点击无任何反馈 */
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(legacy);
+      var timer;
+      var timeout = new Promise(function (resolve) {
+        timer = setTimeout(function () { resolve(false); }, 1000);
+      });
+      Promise.race([
+        navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; }),
+        timeout
+      ]).then(function (ok) {
+        clearTimeout(timer);
+        if (ok) { toast(msg); return; }
+        if (legacyCopy(text)) toast(msg); else toast(text);
+      });
     } else {
-      legacy();
+      if (legacyCopy(text)) toast(msg); else toast(text);
     }
   }
 
