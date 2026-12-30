@@ -2,7 +2,9 @@
 window.SITE_I18N = {
   "zh-Hans": {
     "meta.title": "通泰文化·东方智慧与文化传承",
-    "meta.desc": "通泰文化自无极风水门起手，长年研习奇门遁甲，面向海内外提供推演、空间、起名改名、择日、法事、秘方、随身锦囊、五行香道、音疗，与专项布局等服务。",
+    "meta.desc": "通泰文化自无极风水门起手，长年研习奇门遁甲，面向海内外提供推演、空间、起名改名、择日、法事、秘方、随身锦囊、五行香道、音疗与专项布局等服务。",
+
+    "meta.descShort": "通泰文化源自无极风水门，长年研习奇门遁甲，服务海内外：推演、布局、起名、择日、法事、香道、音疗。",
     "nav.home": "首页",
     "nav.heritage": "底蕴传承",
     "nav.gallery": "服务风采",
@@ -203,7 +205,9 @@ window.SITE_I18N = {
   },
   "zh-Hant": {
     "meta.title": "通泰文化·東方智慧與文化傳承",
-    "meta.desc": "通泰文化自無極風水門起手，長年研習奇門遁甲，面向海內外提供推演、空間、起名改名、擇日、法事、秘方、隨身錦囊、五行香道、音療，與專項布局等服務。",
+    "meta.desc": "通泰文化自無極風水門起手，長年研習奇門遁甲，面向海內外提供推演、空間、起名改名、擇日、法事、秘方、隨身錦囊、五行香道、音療與專項布局等服務。",
+
+    "meta.descShort": "通泰文化源自無極風水門，長年研習奇門遁甲，服務海內外：推演、佈局、起名、擇日、法事、香道、音療。",
     "nav.home": "首頁",
     "nav.heritage": "底蘊傳承",
     "nav.gallery": "服務風采",
@@ -405,6 +409,8 @@ window.SITE_I18N = {
   "en": {
     "meta.title": "Tongtai Culture · Eastern Wisdom and Cultural Heritage",
     "meta.desc": "Tongtai Culture traces its origins to the Wuji Feng Shui school and has long studied Qimen Dunjia. For clients at home and overseas, we offer readings, spatial layout, naming and renaming, auspicious-date selection, ritual ceremonies, secret formulas, portable talisman pouches, Five-Element incense ceremony, sound healing, and specialized Feng Shui layouts.",
+
+    "meta.descShort": "Tongtai Culture (Wuji Feng Shui lineage) offers Qimen Dunjia readings, layout, naming, date selection, rituals, incense and sound healing worldwide.",
     "nav.home": "Home",
     "nav.heritage": "Heritage",
     "nav.gallery": "Showcase",
@@ -606,6 +612,8 @@ window.SITE_I18N = {
   "ar": {
     "meta.title": "ثقافة تونغتاي · الحكمة الشرقية والتراث الثقافي",
     "meta.desc": "انطلقت ثقافة تونغتاي من مدرسة وو جي لفنغ شوي، وكرّست سنوات طويلة لدراسة تشيمن دونغ جيا. وتقدّم للعملاء في الداخل والخارج خدمات تشمل القراءات والتفسير، وترتيب المساحات، والتسمية وتغيير الأسماء، واختيار الأيام الميمونة، والطقوس والشعائر، والوصفات السرية، وأكياس التعويذات المحمولة، وطقوس البخور وفق العناصر الخمسة، والعلاج بالصوت، والتخطيطات المتخصصة لفنغ شوي وغيرها.",
+
+    "meta.descShort": "ثقافة تونغتاي من مدرسة وو جي لفنغ شوي، تقدّم قراءات تشيمن دونغ جيا وتخطيط المساحات والتسمية واختيار الأيام والطقوس والبخور والعلاج بالصوت للعملاء حول العالم.",
     "nav.home": "الرئيسية",
     "nav.heritage": "الإرث",
     "nav.gallery": "المعرض",
@@ -807,6 +815,8 @@ window.SITE_I18N = {
   "vi": {
     "meta.title": "Tongtai Culture · Trí tuệ Phương Đông và Kế thừa Văn hóa",
     "meta.desc": "Tongtai Culture khởi nguồn từ môn phái Phong Thủy Vô Cực và đã nhiều năm nghiên cứu Kỳ Môn Độn Giáp. Phục vụ khách hàng trong nước và quốc tế, chúng tôi cung cấp các dịch vụ: luận giải, bố cục không gian, đặt tên và đổi tên, chọn ngày lành, nghi lễ pháp sự, bí phương, túi gấm may mắn mang theo, hương đạo Ngũ Hành, liệu pháp âm thanh, cùng các hạng mục bố cục phong thủy chuyên biệt.",
+
+    "meta.descShort": "Tongtai Culture (môn phái Phong Thủy Vô Cực) cung cấp luận giải Kỳ Môn Độn Giáp, bố cục không gian, đặt tên, chọn ngày, nghi lễ, hương đạo và liệu pháp âm thanh cho khách hàng toàn cầu.",
     "nav.home": "Trang chủ",
     "nav.heritage": "Di sản truyền thừa",
     "nav.gallery": "Hình ảnh & dịch vụ",
@@ -1008,6 +1018,8 @@ window.SITE_I18N = {
   "ru": {
     "meta.title": "Tongtai Culture · Восточная мудрость и культурное наследие",
     "meta.desc": "Tongtai Culture берёт начало в школе фэншуя Уцзи и многие годы изучает цимэнь дуньцзя. Для клиентов в Китае и за рубежом мы предлагаем расклады и толкования, планировку пространства, именование и переименование, выбор благоприятных дат, ритуалы и церемонии, секретные формулы, переносные мешочки-обереги, искусство благовоний Пяти Элементов, звукотерапию и специализированные фэншуй-планировки.",
+
+    "meta.descShort": "Tongtai Culture (школа фэншуя Уцзи): расклады цимэнь дуньцзя, планировка, именование, выбор дат, ритуалы, благовония и звукотерапия для клиентов по всему миру.",
     "nav.home": "Главная",
     "nav.heritage": "Наследие",
     "nav.gallery": "Галерея",
@@ -1209,6 +1221,8 @@ window.SITE_I18N = {
   "de": {
     "meta.title": "Tongtai Culture · Östliche Weisheit und kulturelles Erbe",
     "meta.desc": "Tongtai Culture geht auf die Wuji-Feng-Shui-Schule zurück und erforscht seit vielen Jahren Qimen Dunjia. Für Kunden im In- und Ausland bieten wir Deutungen, Raumgestaltung, Namensgebung und Umbenennung, die Auswahl günstiger Daten, Rituale und Zeremonien, Geheimrezepturen, tragbare Talisman-Beutel, die Räucherzeremonie der Fünf Elemente, Klangtherapie sowie spezialisierte Feng-Shui-Gestaltungen.",
+
+    "meta.descShort": "Tongtai Culture (Wuji-Feng-Shui-Schule): Qimen-Dunjia-Deutungen, Raumgestaltung, Namensgebung, Datumswahl, Rituale, Räucherzeremonie und Klangtherapie weltweit.",
     "nav.home": "Startseite",
     "nav.heritage": "Erbe & Tradition",
     "nav.gallery": "Einblicke",
@@ -1410,6 +1424,8 @@ window.SITE_I18N = {
   "fr": {
     "meta.title": "Tongtai Culture · Sagesse orientale et héritage culturel",
     "meta.desc": "Tongtai Culture tire son origine de l'école de feng shui Wuji et étudie depuis de nombreuses années le Qimen Dunjia. Pour des clients en Chine et à l'étranger, nous proposons des lectures et interprétations, l'aménagement de l'espace, le nommage et le renommage, le choix des dates propices, des rituels et cérémonies, des formules secrètes, des sachets-talismans portables, la cérémonie de l'encens des Cinq Éléments, la sonothérapie ainsi que des aménagements feng shui spécialisés.",
+
+    "meta.descShort": "Tongtai Culture (école de feng shui Wuji) : lectures Qimen Dunjia, aménagement, nommage, choix des dates, rituels, encens et sonothérapie pour clients du monde entier.",
     "nav.home": "Accueil",
     "nav.heritage": "Héritage",
     "nav.gallery": "Galerie",
