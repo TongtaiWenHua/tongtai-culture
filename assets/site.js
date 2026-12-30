@@ -27,6 +27,16 @@
     de: "Konto kopiert. Bitte in der App suchen und hinzufügen.",
     fr: "Compte copié. Recherchez-le et ajoutez-le dans l'application."
   };
+  var COPY_LINK_MSG = {
+    "zh-Hans": "链接已复制，可粘贴到浏览器打开",
+    "zh-Hant": "連結已複製，可貼到瀏覽器開啟",
+    en: "Link copied. Paste it into your browser to open.",
+    ar: "تم نسخ الرابط. الصقه في المتصفح لفتحه.",
+    vi: "Đã sao chép liên kết. Hãy dán vào trình duyệt để mở.",
+    ru: "Ссылка скопирована. Вставьте её в браузер, чтобы открыть.",
+    de: "Link kopiert. Fügen Sie ihn zum Öffnen in den Browser ein.",
+    fr: "Lien copié. Collez-le dans votre navigateur pour l'ouvrir."
+  };
   var FALLBACK = I18N["zh-Hans"] || {};
 
   /* ---------- 语言 ---------- */
@@ -391,7 +401,8 @@
   }
 
   function copyText(text) {
-    var msg = COPY_MSG[current] || COPY_MSG["zh-Hans"];
+    var isLink = /^https?:\/\//i.test(text);
+    var msg = (isLink ? (COPY_LINK_MSG[current] || COPY_LINK_MSG["zh-Hans"]) : (COPY_MSG[current] || COPY_MSG["zh-Hans"]));
     /* 1) 同步兼容路径：在点击手势内执行，覆盖微信/iOS/旧 WebView，且不弹剪贴板授权 */
     if (legacyCopy(text)) { toast(msg); return; }
     /* 2) 现代异步 API：加超时竞速，避免权限弹窗 pending 时点击无任何反馈 */
