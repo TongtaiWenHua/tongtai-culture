@@ -72,6 +72,7 @@
     var head = document.querySelector(".site-head");
     if (head) head.classList.remove("menu-open");
     document.body.style.overflow = "";
+    document.documentElement.style.overflow = ""; // 与 site.js 的 html 滚动锁定配对清理
     var ov = document.querySelector(".menu-overlay");
     if (ov) ov.classList.remove("on");
   }
@@ -136,6 +137,15 @@
   function loadCopy() {
     copyReady = fetch(API + "/api/culture/copy").then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.copy) {
+        // 兼容后端早期整包快照：简体首页 s5.title 曾缺“一”，被存成“有问，便有一答”，且该覆盖优先级高于前端字典。
+        // 仅当后端值与该旧默认值完全一致时升级为当前默认；店主若已自行改成其它文案则原样保留。
+        // 管理员下次在后台保存时，collectCopy 会从已更新的 DOM 收集并整体回写，后端数据随之自愈。
+        try {
+          var zhCopy = j.copy["zh-Hans"];
+          if (zhCopy && zhCopy["s5.title"] === "有问，便有一答") {
+            zhCopy["s5.title"] = "有一问，便有一答";
+          }
+        } catch (e) {}
         window.TT_COPY = j.copy;
         if (window.ttRelang) window.ttRelang();
       }
