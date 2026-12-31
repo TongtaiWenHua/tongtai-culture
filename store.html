@@ -24,104 +24,363 @@
 <link rel="canonical" href="https://tongtaiwenhua.github.io/tongtai-culture/store.html">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=20261231m">
-
+<!-- store-shell n / 20261231n：点门店即全屏内嵌产品站，常驻刷新/新窗口/复制/返回；产品站仓库不改动 -->
+<style>
+  :root{
+    --paper:#FAF7F1; --paper-2:#F2EBDF; --ink:#191612; --ink-2:#3B342B;
+    --dim:#7C7161; --gold:#9A7B3F; --gold-deep:#8A6C34; --line:rgba(154,123,63,.28);
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;padding:0;}
+  body.store-shell{
+    height:100vh;height:100dvh;overflow:hidden;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    display:flex;flex-direction:column;
+  }
+  /* ---------- 顶部工具条 ---------- */
+  .bar{
+    flex:0 0 auto;display:flex;align-items:center;gap:10px;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+    background:rgba(250,247,241,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);box-shadow:0 1px 10px rgba(25,22,18,.05);z-index:20;
+  }
+  .tb-btn,.tb-icon,.tb-refresh{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;
+    border-radius:999px;font-size:14px;line-height:1;cursor:pointer;text-decoration:none;
+    white-space:nowrap;-webkit-tap-highlight-color:transparent;font-family:inherit;
+    transition:background .18s ease,border-color .18s ease,transform .08s ease,box-shadow .18s ease;
+  }
+  .tb-btn:active,.tb-icon:active,.tb-refresh:active{transform:translateY(1px);}
+  .tb-back{padding:0 15px;color:var(--ink-2);background:transparent;border:1px solid var(--line);}
+  .tb-back:hover{background:var(--paper-2);}
+  .bar-title{
+    flex:1 1 auto;min-width:0;text-align:center;font-size:13px;color:var(--dim);
+    letter-spacing:.1em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px;
+  }
+  .bar-actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto;}
+  .tb-icon{width:38px;padding:0;color:var(--ink-2);background:transparent;border:1px solid var(--line);}
+  .tb-icon:hover{background:var(--paper-2);}
+  .tb-refresh{
+    padding:0 16px;color:#fff;font-weight:600;border:1px solid var(--gold-deep);
+    background:linear-gradient(135deg,#a9874a,#8a6c34);box-shadow:0 2px 9px rgba(138,108,52,.3);
+  }
+  .tb-refresh:hover{box-shadow:0 4px 14px rgba(138,108,52,.4);}
+  .tb-refresh svg{flex:0 0 auto;}
+  .r-short{display:none;}
+  .ic-back{flex:0 0 auto;}
+  [dir="rtl"] .ic-back{transform:scaleX(-1);}
+  /* ---------- 内嵌舞台 ---------- */
+  .stage{flex:1 1 auto;position:relative;min-height:0;background:#fff;}
+  #storeFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:block;}
+  .loading{
+    position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    background:var(--paper);color:var(--dim);font-size:14px;letter-spacing:.06em;
+    transition:opacity .35s ease;
+  }
+  .loading.hide{opacity:0;pointer-events:none;}
+  .spinner{width:38px;height:38px;border-radius:50%;border:3px solid rgba(154,123,63,.22);border-top-color:var(--gold);animation:spins .8s linear infinite;}
+  @keyframes spins{to{transform:rotate(360deg);}}
+  /* ---------- 慢/失败提示条 ---------- */
+  .slow{
+    position:absolute;top:10px;left:10px;right:10px;z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:11px 13px;border-radius:13px;background:#fff8ec;border:1px solid rgba(154,123,63,.45);
+    color:#6b5626;font-size:13px;line-height:1.55;box-shadow:0 10px 26px rgba(25,22,18,.16);
+  }
+  .slow[hidden]{display:none;}
+  .slow span{flex:1 1 220px;}
+  .slow-btn{height:32px;padding:0 15px;border-radius:999px;border:0;background:var(--gold);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .slow-btn:hover{background:var(--gold-deep);}
+  .slow-link{height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-deep);font-size:13px;cursor:pointer;font-family:inherit;}
+  .slow-x{border:0;background:transparent;color:#9a8a6c;font-size:20px;line-height:1;cursor:pointer;padding:0 4px;}
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);
+    background:rgba(25,22,18,.93);color:#f7f1e4;font-size:13.5px;line-height:1.5;padding:11px 18px;border-radius:999px;
+    max-width:86vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:50;
+    box-shadow:0 12px 32px rgba(0,0,0,.28);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  /* ---------- 窄屏 ---------- */
+  @media (max-width:620px){
+    .bar{gap:7px;padding-inline:9px;}
+    .bar-title{display:none;}
+    .tb-icon{width:38px;padding:0;}
+    .tb-icon .tb-label{display:none;}
+    .tb-back{padding:0 13px;}
+    .r-full{display:none;}
+    .r-short{display:inline;}
+    .tb-refresh{padding:0 15px;}
+    .slow{top:8px;left:8px;right:8px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .spinner{animation-duration:1.6s;}
+    .loading,.toast,.tb-btn,.tb-icon,.tb-refresh{transition:none;}
+  }
+</style>
 </head>
-<body class="page-store" data-tone="2">
-<header class="site-head">
-  <a class="brand" href="index.html" aria-label="通泰文化">
-    <img src="assets/logo-full.png" alt="通泰文化" width="557" height="260">
+<body class="store-shell">
+
+<div class="bar" role="toolbar" aria-label="门店工具">
+  <a class="tb-btn tb-back" id="backBtn" href="index.html">
+    <svg class="ic-back" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    <span data-i18n="back">返回</span>
   </a>
-  <nav class="nav" aria-label="主导航">
-    <a href="index.html" data-i18n="nav.home">首页</a>
-    <a href="store.html" data-i18n="nav.store">门店</a>
-    <a href="heritage.html" data-i18n="nav.heritage">底蕴传承</a>
-    <a href="gallery.html" data-i18n="nav.gallery">服务风采</a>
-    <a href="contact.html" data-i18n="nav.contact">联系我们</a>
-  </nav>
-  <div class="lang-select" id="langSelect">
-    <button type="button" class="lang-current" id="langCurrent" aria-haspopup="listbox" aria-expanded="false" aria-controls="langMenu">
-      <span class="lang-current-name" id="langCurrentName">简体中文</span>
-      <svg class="lang-caret" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true" focusable="false"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="bar-title" data-i18n="title">通泰文化 · 门店</span>
+  <div class="bar-actions">
+    <button type="button" class="tb-icon" id="copyBtn" data-i18n-title="copy" title="复制门店链接" aria-label="复制门店链接">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span class="tb-label" data-i18n="copy">复制链接</span>
     </button>
-    <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden>
-      <button type="button" role="option" data-lang="zh-Hans" aria-selected="true"><span class="lm-name">简体中文</span><span class="lm-code">ZH</span></button>
-      <button type="button" role="option" data-lang="zh-Hant" aria-selected="false"><span class="lm-name">繁體中文</span><span class="lm-code">ZH</span></button>
-      <button type="button" role="option" data-lang="en" aria-selected="false"><span class="lm-name">English</span><span class="lm-code">EN</span></button>
-      <button type="button" role="option" data-lang="ar" aria-selected="false"><span class="lm-name">العربية</span><span class="lm-code">AR</span></button>
-      <button type="button" role="option" data-lang="vi" aria-selected="false"><span class="lm-name">Tiếng Việt</span><span class="lm-code">VI</span></button>
-      <button type="button" role="option" data-lang="ru" aria-selected="false"><span class="lm-name">Русский</span><span class="lm-code">RU</span></button>
-      <button type="button" role="option" data-lang="de" aria-selected="false"><span class="lm-name">Deutsch</span><span class="lm-code">DE</span></button>
-      <button type="button" role="option" data-lang="fr" aria-selected="false"><span class="lm-name">Français</span><span class="lm-code">FR</span></button>
-    </div>
+    <button type="button" class="tb-icon" id="newBtn" data-i18n-title="openNew" title="新窗口打开" aria-label="新窗口打开">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+      <span class="tb-label" data-i18n="openNew">新窗口</span>
+    </button>
+    <button type="button" class="tb-refresh" id="refreshBtn" data-i18n-title="refresh" title="刷新重新加载">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
+      <span class="r-full" data-i18n="refresh">刷新重新加载</span>
+      <span class="r-short" data-i18n="refreshShort">刷新</span>
+    </button>
   </div>
-  <button class="nav-toggle" type="button" aria-label="Menu"><span></span></button>
-</header>
+</div>
 
-<section class="phero">
-  <div class="phero-media"><img data-media="store" src="assets/img/space-alt.webp" alt="" fetchpriority="high" decoding="async"></div>
-  <div class="phero-inner wrap">
-    <div class="crumb"><a href="index.html" data-i18n="nav.home">首页</a><i></i><span data-i18n="st.eyebrow">门店</span></div>
-    <h1 data-i18n="st.title">一间线上的器物铺</h1>
-    <p class="lead" data-i18n="st.lead"></p>
-  </div>
-</section>
+<main class="stage">
+  <iframe id="storeFrame" title="通泰文化门店" src="https://tongtaiwenhua.github.io/" allow="clipboard-read; clipboard-write; fullscreen; autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
-<section class="sect">
-  <div class="wrap">
-    <div class="store-split">
-      <div class="prose reveal">
-        <p data-i18n="st.p1"></p>
-      </div>
-      <figure class="reveal"><img data-media="objects" src="assets/img/objects.webp" alt="" loading="lazy" decoding="async" width="1000" height="1299"></figure>
-    </div>
-    <div class="cards">
-      <article class="card reveal"><h3 data-i18n="st.c1t">器物陈列</h3><p data-i18n="st.c1d"></p></article>
-      <article class="card reveal"><h3 data-i18n="st.c2t">当面起局</h3><p data-i18n="st.c2d"></p></article>
-      <article class="card reveal"><h3 data-i18n="st.c3t">雅集小聚</h3><p data-i18n="st.c3d"></p></article>
-    </div>
-    <p class="note-line" data-i18n="st.price.note"></p>
-    <div class="cta-band reveal">
-      <div>
-        <h3 data-i18n="st.addr.t">门店信息</h3>
-        <p data-i18n="st.addr.d"></p>
-      </div>
-      <div class="cta-actions"><a class="btn" href="https://tongtaiwenhua.github.io/" target="_blank" rel="noopener"><span data-i18n="st.cta">进入线上门店</span><span class="arw">→</span></a><button type="button" class="btn ghost" data-copy="https://tongtaiwenhua.github.io/"><span data-i18n="st.copyLink">复制门店链接</span></button><a class="btn ghost" href="contact.html"><span data-i18n="st.cta.contact">联系我们</span></a></div><p class="cta-fallback" data-i18n="st.cta.fallback"></p>
-    </div>
+  <div class="loading" id="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p data-i18n="loading">正在打开门店…</p>
   </div>
-</section>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="assets/logo-full.png" alt="通泰文化" width="557" height="260">
-        <p data-i18n="foot.note">本站内容为东方传统文化研究与交流之用。</p>
-      </div>
-      <div class="foot-col">
-        <h4 data-i18n="foot.tag">东方智慧 · 文化传习</h4>
-        <a href="index.html" data-i18n="nav.home">首页</a>
-        <a href="store.html" data-i18n="nav.store">门店</a>
-        <a href="heritage.html" data-i18n="nav.heritage">底蕴传承</a>
-        <a href="gallery.html" data-i18n="nav.gallery">服务风采</a>
-      </div>
-      <div class="foot-col">
-        <h4 data-i18n="nav.services">服务项目</h4>
-        <a href="services.html" data-i18n="nav.services">服务项目</a>
-        <a href="contact.html" data-i18n="nav.contact">联系我们</a>
-      </div>
-    </div>
-    <div class="foot-base">
-      <span data-i18n="foot.rights">© 2026 通泰文化</span>
-      <span>tongtai culture</span>
-    </div>
-  </div>
-</footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button type="button" aria-label="Close">×</button><img alt=""></div>
-<button class="menu-close" type="button" aria-label="关闭菜单"><span></span></button>
-<div class="toast" id="toast" role="status"></div>
-<script src="assets/content.js?v=20261231m" defer></script>
-<script src="assets/site.js?v=20261231m" defer></script>
-<script src="assets/site-admin.js?v=20261231m" defer></script>
+  <div class="slow" id="slowBar" hidden>
+    <span data-i18n="slow">门店加载较慢或网络异常，可点“刷新”重试，或在新窗口打开。</span>
+    <button type="button" class="slow-btn" id="slowRetry" data-i18n="refreshShort">刷新</button>
+    <button type="button" class="slow-link" id="slowNew" data-i18n="openNew">新窗口打开</button>
+    <button type="button" class="slow-x" id="slowClose" aria-label="关闭">×</button>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var PRODUCT = "https://tongtaiwenhua.github.io/";
+  var LANGS = ["zh-Hans", "zh-Hant", "en", "ar", "vi", "ru", "de", "fr"];
+
+  var I18N = {
+    "zh-Hans": {
+      title: "通泰文化 · 门店", back: "返回", copy: "复制门店链接", openNew: "新窗口打开",
+      refresh: "刷新重新加载", refreshShort: "刷新", loading: "正在打开门店…",
+      slow: "门店加载较慢或网络异常，可点“刷新”重试，或在新窗口打开。",
+      copied: "链接已复制，可粘贴到浏览器打开", copyManual: "请长按或手动复制链接："
+    },
+    "zh-Hant": {
+      title: "通泰文化 · 門市", back: "返回", copy: "複製門市連結", openNew: "新分頁開啟",
+      refresh: "重新整理", refreshShort: "重新整理", loading: "正在開啟門市…",
+      slow: "門市載入較慢或網路異常，可點「重新整理」重試，或在新分頁開啟。",
+      copied: "連結已複製，可貼到瀏覽器開啟", copyManual: "請長按或手動複製連結："
+    },
+    en: {
+      title: "Tongtai Culture · Store", back: "Back", copy: "Copy store link", openNew: "Open in new tab",
+      refresh: "Reload", refreshShort: "Reload", loading: "Opening the store…",
+      slow: "The store is taking long to load or the connection is unstable. Tap Reload to retry, or open it in a new tab.",
+      copied: "Link copied. Paste it into your browser to open.", copyManual: "Please copy the link manually:"
+    },
+    ar: {
+      title: "تونغ تاي للثقافة · المتجر", back: "رجوع", copy: "نسخ رابط المتجر", openNew: "فتح في تبويب جديد",
+      refresh: "إعادة التحميل", refreshShort: "تحديث", loading: "جارٍ فتح المتجر…",
+      slow: "يستغرق المتجر وقتًا طويلًا في التحميل أو الاتصال غير مستقر. اضغط إعادة التحميل للمحاولة مرة أخرى، أو افتحه في تبويب جديد.",
+      copied: "تم نسخ الرابط. الصقه في المتصفح لفتحه.", copyManual: "يرجى نسخ الرابط يدويًا:"
+    },
+    vi: {
+      title: "Thông Thái Văn Hóa · Cửa hàng", back: "Quay lại", copy: "Sao chép liên kết cửa hàng", openNew: "Mở trong tab mới",
+      refresh: "Tải lại", refreshShort: "Tải lại", loading: "Đang mở cửa hàng…",
+      slow: "Cửa hàng tải chậm hoặc mạng không ổn định. Nhấn Tải lại để thử lại, hoặc mở trong tab mới.",
+      copied: "Đã sao chép liên kết. Hãy dán vào trình duyệt để mở.", copyManual: "Vui lòng sao chép liên kết thủ công:"
+    },
+    ru: {
+      title: "Тунтай Культура · Магазин", back: "Назад", copy: "Скопировать ссылку на магазин", openNew: "Открыть в новой вкладке",
+      refresh: "Обновить", refreshShort: "Обновить", loading: "Открываем магазин…",
+      slow: "Магазин загружается медленно или соединение нестабильно. Нажмите «Обновить», чтобы повторить, или откройте в новой вкладке.",
+      copied: "Ссылка скопирована. Вставьте её в браузер, чтобы открыть.", copyManual: "Скопируйте ссылку вручную:"
+    },
+    de: {
+      title: "Tongtai Kultur · Store", back: "Zurück", copy: "Store-Link kopieren", openNew: "In neuem Tab öffnen",
+      refresh: "Neu laden", refreshShort: "Neu laden", loading: "Store wird geöffnet…",
+      slow: "Der Store lädt langsam oder die Verbindung ist instabil. Tippe auf „Neu laden“, um es erneut zu versuchen, oder öffne ihn in einem neuen Tab.",
+      copied: "Link kopiert. Fügen Sie ihn zum Öffnen in den Browser ein.", copyManual: "Bitte Link manuell kopieren:"
+    },
+    fr: {
+      title: "Culture Tongtai · Boutique", back: "Retour", copy: "Copier le lien de la boutique", openNew: "Ouvrir dans un nouvel onglet",
+      refresh: "Recharger", refreshShort: "Recharger", loading: "Ouverture de la boutique…",
+      slow: "La boutique se charge lentement ou la connexion est instable. Touchez Recharger pour réessayer, ou ouvrez-la dans un nouvel onglet.",
+      copied: "Lien copié. Collez-le dans votre navigateur pour l'ouvrir.", copyManual: "Veuillez copier le lien manuellement :"
+    }
+  };
+
+  var lang = "zh-Hans";
+  function detectLang() {
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q && LANGS.indexOf(q) > -1) return q;
+      var s = localStorage.getItem("tt_lang");
+      if (s && LANGS.indexOf(s) > -1) return s;
+    } catch (e) {}
+    var n = (navigator.language || "zh-CN").toLowerCase();
+    if (n.indexOf("ar") === 0) return "ar";
+    if (n.indexOf("vi") === 0) return "vi";
+    if (n.indexOf("ru") === 0) return "ru";
+    if (n.indexOf("de") === 0) return "de";
+    if (n.indexOf("fr") === 0) return "fr";
+    if (n.indexOf("en") === 0) return "en";
+    if (n.indexOf("zh-tw") === 0 || n.indexOf("zh-hk") === 0 || n.indexOf("zh-mo") === 0 || n.indexOf("zh-hant") === 0) return "zh-Hant";
+    return "zh-Hans";
+  }
+
+  var frame = document.getElementById("storeFrame");
+  var loading = document.getElementById("loading");
+  var slowBar = document.getElementById("slowBar");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  var loadTimer = null;
+  var slowTimer = null;
+  var loaded = false;
+
+  function applyLang() {
+    lang = detectLang();
+    var dict = I18N[lang] || I18N["zh-Hans"];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+    document.title = "通泰文化·东方智慧与文化传承";
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (dict[key]) nodes[i].textContent = dict[key];
+    }
+    var titled = document.querySelectorAll("[data-i18n-title]");
+    for (var j = 0; j < titled.length; j++) {
+      var tk = titled[j].getAttribute("data-i18n-title");
+      if (dict[tk]) { titled[j].title = dict[tk]; titled[j].setAttribute("aria-label", dict[tk]); }
+    }
+    frame.setAttribute("title", dict.title);
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2800);
+  }
+  function showLoading() { loading.classList.remove("hide"); }
+  function hideLoading() { loading.classList.add("hide"); }
+  function showSlow() { slowBar.hidden = false; }
+  function hideSlow() { slowBar.hidden = true; }
+
+  function withCacheBust(u) {
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + "r=" + Date.now();
+  }
+
+  function looksLikeError(doc) {
+    var text = "";
+    try { text = ((doc.body && doc.body.innerText) || "") + " " + (doc.title || ""); } catch (e) { text = ""; }
+    return /ERR_CONNECTION|ERR_TIMED_OUT|ERR_NAME_NOT_RESOLVED|ERR_INTERNET_DISCONNECTED|ERR_ADDRESS_UNREACHABLE|ERR_NETWORK_CHANGED|ERR_PROXY|无法访问此网站|连接已重置|连接超时|无法显示此网页|This site can.?t be reached|This page isn.?t working/i.test(text);
+  }
+
+  function onFrameLoad() {
+    loaded = true;
+    if (loadTimer) clearTimeout(loadTimer);
+    if (slowTimer) clearTimeout(slowTimer);
+    hideLoading();
+    var broken = false;
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) { broken = true; }
+      else if (looksLikeError(doc)) { broken = true; }
+    } catch (e) {
+      broken = true; // 跨源浏览器错误页（chrome-error 等）
+    }
+    if (broken) showSlow(); else hideSlow();
+  }
+
+  function scheduleSlowWatch() {
+    if (slowTimer) clearTimeout(slowTimer);
+    slowTimer = setTimeout(function () { if (!loaded) showSlow(); }, 12000);
+  }
+
+  function reloadFrame() {
+    loaded = false;
+    hideSlow();
+    showLoading();
+    scheduleSlowWatch();
+    try {
+      var w = frame.contentWindow;
+      if (w && w.location && w.location.href && w.location.href !== "about:blank") {
+        w.location.reload();
+        return;
+      }
+    } catch (e) { /* 跨源错误页，下面用重置 src 重试 */ }
+    frame.src = withCacheBust(PRODUCT);
+  }
+
+  function openNew() {
+    window.open(PRODUCT, "_blank", "noopener,noreferrer");
+  }
+
+  function copyLink() {
+    var dict = I18N[lang] || I18N["zh-Hans"];
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = PRODUCT;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) { showToast(dict.copied); return; }
+      } catch (e) {}
+      window.prompt(dict.copyManual, PRODUCT);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(PRODUCT).then(function () { showToast(dict.copied); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.getElementById("refreshBtn").addEventListener("click", reloadFrame);
+  document.getElementById("slowRetry").addEventListener("click", reloadFrame);
+  document.getElementById("slowNew").addEventListener("click", openNew);
+  document.getElementById("newBtn").addEventListener("click", openNew);
+  document.getElementById("copyBtn").addEventListener("click", copyLink);
+  document.getElementById("slowClose").addEventListener("click", hideSlow);
+
+  document.getElementById("backBtn").addEventListener("click", function (e) {
+    try {
+      if (history.length > 1 && document.referrer && document.referrer.indexOf(location.host) > -1) {
+        e.preventDefault();
+        history.back();
+      }
+    } catch (err) {}
+  });
+
+  frame.addEventListener("load", onFrameLoad);
+  // 兜底：极端情况下遮罩最多停留 8 秒
+  loadTimer = setTimeout(hideLoading, 8000);
+  scheduleSlowWatch();
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === "tt_lang") applyLang();
+  });
+  window.addEventListener("pageshow", applyLang);
+
+  applyLang();
+})();
+</script>
 </body>
 </html>
