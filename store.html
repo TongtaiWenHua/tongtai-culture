@@ -145,7 +145,7 @@
 </div>
 
 <main class="stage">
-  <iframe id="storeFrame" title="通泰文化门店" src="https://tongtaiwenhua.github.io/" allow="clipboard-read; clipboard-write; fullscreen; autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <iframe id="storeFrame" title="通泰文化门店" src="about:blank" allow="clipboard-read; clipboard-write; fullscreen; autoplay; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
   <div class="loading" id="loading">
     <div class="spinner" aria-hidden="true"></div>
@@ -167,6 +167,8 @@
   "use strict";
   var PRODUCT = "https://tongtaiwenhua.github.io/";
   var LANGS = ["zh-Hans", "zh-Hant", "en", "ar", "vi", "ru", "de", "fr"];
+  // 产品站内部语言码 -> 外壳规范码（产品站 localStorage.tongtai_lang 存内部码；mix 为繁英对照，外壳无此项，归到繁中）
+  var INT2SHELL = { zhcn: "zh-Hans", zhtw: "zh-Hant", zh: "zh-Hans", en: "en", ar: "ar", vi: "vi", ru: "ru", de: "de", fr: "fr", mix: "zh-Hant" };
 
   var I18N = {
     "zh-Hans": {
@@ -247,8 +249,9 @@
   var slowTimer = null;
   var loaded = false;
 
-  function applyLang() {
-    lang = detectLang();
+  function applyLang(code) {
+    if (code && LANGS.indexOf(code) > -1) lang = code;
+    else lang = detectLang();
     var dict = I18N[lang] || I18N["zh-Hans"];
     document.documentElement.lang = lang;
     document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
@@ -308,6 +311,60 @@
     slowTimer = setTimeout(function () { if (!loaded) showSlow(); }, 12000);
   }
 
+  // 构造带语言参数的产品站地址（产品站支持 ?lang= 规范码）
+  function productUrl(code) {
+    code = code || lang || "zh-Hans";
+    try {
+      var u = new URL(PRODUCT);
+      u.searchParams.set("lang", code);
+      return u.toString();
+    } catch (e) {
+      return PRODUCT + "?lang=" + encodeURIComponent(code);
+    }
+  }
+  // 读取内嵌产品站当前 URL 上的语言（同源可访问；跨源错误页返回 null）
+  function iframeLang() {
+    try {
+      var q = new URLSearchParams(frame.contentWindow.location.search).get("lang");
+      if (q && LANGS.indexOf(q) > -1) return q;
+    } catch (e) {}
+    return null;
+  }
+  // 复制/新窗口打开时，优先用产品站当前地址（保留用户在站内切换的语言）
+  function currentProductHref() {
+    try {
+      var h = frame.contentWindow.location.href;
+      if (h && /^https?:/i.test(h)) return h;
+    } catch (e) {}
+    return productUrl(lang);
+  }
+  var frameBooted = false;
+  function navigateFrameTo(code) {
+    code = code || lang;
+    loaded = false;
+    hideSlow();
+    showLoading();
+    scheduleSlowWatch();
+    frame.src = productUrl(code);
+    frameBooted = true;
+  }
+  function bootFrame() {
+    if (frameBooted) return;
+    navigateFrameTo(lang);
+  }
+  // 外壳语言变化（宣传站跳转、多标签 storage、未来外壳下拉）时，让产品站跟随
+  function onShellLangChange(code) {
+    if (!code || LANGS.indexOf(code) === -1) return;
+    if (code !== lang) {
+      lang = code;
+      try { localStorage.setItem("tt_lang", code); } catch (e) {}
+      applyLang(code);
+      navigateFrameTo(code);
+    } else {
+      applyLang(code);
+    }
+  }
+
   function reloadFrame() {
     loaded = false;
     hideSlow();
@@ -320,19 +377,20 @@
         return;
       }
     } catch (e) { /* 跨源错误页，下面用重置 src 重试 */ }
-    frame.src = withCacheBust(PRODUCT);
+    frame.src = withCacheBust(productUrl(iframeLang() || lang));
   }
 
   function openNew() {
-    window.open(PRODUCT, "_blank", "noopener,noreferrer");
+    window.open(currentProductHref(), "_blank", "noopener,noreferrer");
   }
 
   function copyLink() {
     var dict = I18N[lang] || I18N["zh-Hans"];
+    var link = currentProductHref();
     function fallback() {
       try {
         var ta = document.createElement("textarea");
-        ta.value = PRODUCT;
+        ta.value = link;
         ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
         ta.style.top = "-9999px";
@@ -344,10 +402,10 @@
         document.body.removeChild(ta);
         if (ok) { showToast(dict.copied); return; }
       } catch (e) {}
-      window.prompt(dict.copyManual, PRODUCT);
+      window.prompt(dict.copyManual, link);
     }
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(PRODUCT).then(function () { showToast(dict.copied); }, fallback);
+      navigator.clipboard.writeText(link).then(function () { showToast(dict.copied); }, fallback);
     } else {
       fallback();
     }
@@ -375,11 +433,23 @@
   scheduleSlowWatch();
 
   window.addEventListener("storage", function (e) {
-    if (e.key === "tt_lang") applyLang();
+    if (e.key === "tt_lang") {
+      // 宣传站或其它标签切换了外壳语言：让内嵌产品站跟随
+      var code = (e.newValue && LANGS.indexOf(e.newValue) > -1) ? e.newValue : detectLang();
+      onShellLangChange(code);
+    } else if (e.key === "tongtai_lang") {
+      // 用户在产品站内部切换语言：反向同步外壳文案与排版，但不重载 iframe（避免循环）
+      var shell = INT2SHELL[e.newValue];
+      if (shell && shell !== lang) {
+        try { localStorage.setItem("tt_lang", shell); } catch (err) {}
+        applyLang(shell);
+      }
+    }
   });
-  window.addEventListener("pageshow", applyLang);
+  window.addEventListener("pageshow", function () { applyLang(); });
 
   applyLang();
+  bootFrame();
 })();
 </script>
 </body>
