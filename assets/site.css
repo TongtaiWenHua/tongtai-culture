@@ -737,6 +737,9 @@ html[lang^="zh"] .module-c .body{text-indent:2em}
   .menu-overlay{display:none}
   body.menu-open .menu-overlay{display:block;position:fixed;inset:0;z-index:50;background:rgba(28,22,14,.42);-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px)}
   .nav{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  /* 抽屉定位兜底：顶栏 backdrop-filter 会成为 fixed 抽屉的包含块；菜单打开期间若顶栏 sticky 因锁滚动失效而移位，
+     抽屉会被一起带到视口外（表现为只剩遮罩和右上角关闭钮、面板不可见）。打开时移除滤镜，确保抽屉始终相对视口定位。 */
+  body.menu-open .site-head{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
 @media (max-width:560px){
