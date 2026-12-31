@@ -364,6 +364,11 @@ html[lang="zh-Hans"] .hero-title .ht-col:last-child,html[lang="zh-Hant"] .hero-t
 .phero h1{margin-block-start:clamp(16px,2.4vw,26px);font-size:clamp(30px,4.4vw,56px);line-height:1.3}
 .phero .lead{margin-block-start:14px;max-width:32em}
 
+/* 底蕴传承页：标题与简介整体上移一个标题字高（仅宽屏两栏；<=900px 单列时图片在上，不位移以免贴近图片） */
+@media (min-width:901px){
+  body.page-heritage .phero-inner{position:relative;top:calc(0px - clamp(30px,4.4vw,56px))}
+}
+
 /* ---------------- 段落 ---------------- */
 .sect{padding-block:clamp(56px,7.4vw,104px)}
 .prose{max-width:38em}
