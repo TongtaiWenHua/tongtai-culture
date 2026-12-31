@@ -238,16 +238,23 @@
       var overlay = document.createElement("div");
       overlay.className = "menu-overlay";
       document.body.appendChild(overlay);
+      // 背景滚动锁定必须作用于真实滚动容器 <html>（site.css 给 html 设了 overflow-x:hidden，overflow-y 随之计算为 auto）。
+      // 若给 body 设 overflow:hidden，body 会变成一个不滚动的滚动容器，使 .site-head 的 sticky 吸附失效、顶栏随页面滚走；
+      // 叠加顶栏 backdrop-filter 对 fixed 抽屉的包含块关系，抽屉会被带到视口外（手机端只剩遮罩和关闭叉）。
+      var lockScroll = function (lock) {
+        document.documentElement.style.overflow = lock ? "hidden" : "";
+        document.body.style.overflow = ""; // 清理旧版本可能写在 body 上的内联锁定
+      };
       var closeMenu = function () {
         head.classList.remove("menu-open");
         document.body.classList.remove("menu-open");
-        document.body.style.overflow = "";
+        lockScroll(false);
         overlay.classList.remove("on");
       };
       toggle.addEventListener("click", function () {
         var open = head.classList.toggle("menu-open");
         document.body.classList.toggle("menu-open", open);
-        document.body.style.overflow = open ? "hidden" : "";
+        lockScroll(open);
         overlay.classList.toggle("on", open);
       });
       overlay.addEventListener("click", closeMenu);
