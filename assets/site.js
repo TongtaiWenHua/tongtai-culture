@@ -69,7 +69,8 @@
     localStorage.setItem("tt_lang", lang);
     var dict = I18N[lang] || FALLBACK;
     var copy = (window.TT_COPY && window.TT_COPY[lang]) || {};
-    document.documentElement.lang = LANG_ATTR[lang] || lang;
+    // 必须使用规范语言码（zh-Hans/zh-Hant）：首页竖排交错 CSS 与多语逻辑都依赖它；og:locale 另由 OG_LOCALE 映射为 zh_CN/zh_TW
+    document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     var activeEl = document.activeElement;
