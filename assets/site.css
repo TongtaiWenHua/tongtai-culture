@@ -30,7 +30,8 @@ body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--sans);font-size:16px;line-height:1.75;
   letter-spacing:.01em;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;position:relative;
+  /* 不要在 body 上设 overflow-x:hidden：会让 body 成为滚动容器，导致 .site-head 的 sticky 吸顶失效；横向溢出由 html 层统一裁剪 */
+  position:relative;
 }
 /* ---------------- 底纹：宣纸纤维纹络（真纹路，不压暗底色） ---------------- */
 /* 底色回到明亮的米白，纹理靠 1px 级纤维线条呈现，近看不脏、远看不糊 */
